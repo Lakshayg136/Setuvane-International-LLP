@@ -1,0 +1,19 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & local files
+.env
+.env.*
+*.local
+
+# OS & editor metadata
+.DS_Store
+.vscode/
+.idea/
