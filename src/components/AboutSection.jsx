@@ -1,63 +1,34 @@
 import { useCallback, useEffect, useRef } from 'react';
 import gsap from 'gsap';
-
-function WorldMapWatermark() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1440 760"
-      preserveAspectRatio="xMidYMid slice"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.095]"
-      fill="#FFFFFF"
-    >
-      {/* Smooth, geographically balanced continental silhouettes */}
-      {/* Greenland & Arctic Islands */}
-      <path d="M405 44 C432 32 478 30 502 48 C516 66 492 98 468 118 C446 130 416 116 402 92 C394 74 394 54 405 44 Z" />
-      <path d="M298 42 C328 32 368 42 384 62 C386 78 358 92 332 88 C306 84 286 60 298 42 Z" />
-      {/* North & Central America */}
-      <path d="M68 106 C118 82 198 76 268 88 C312 96 364 114 388 138 C398 152 380 168 356 172 C340 176 334 196 314 214 C296 230 278 240 264 258 C252 274 268 292 288 306 C296 318 282 328 264 318 C236 302 214 284 194 264 C166 238 136 218 104 194 C78 172 52 132 68 106 Z" />
-      {/* Caribbean Islands */}
-      <path d="M286 276 C306 270 330 274 342 284 C332 292 304 290 286 276 Z" />
-      {/* South America */}
-      <path d="M290 326 C324 320 368 338 394 374 C418 406 410 452 386 492 C362 532 342 574 326 616 C318 634 298 630 294 606 C290 562 292 512 276 462 C264 422 256 356 290 326 Z" />
-      {/* UK & Ireland */}
-      <path d="M558 122 C568 112 580 118 582 136 C580 152 566 158 556 146 C552 136 552 128 558 122 Z" />
-      {/* Europe & Scandinavia */}
-      <path d="M598 76 C638 56 688 54 726 70 C744 82 738 108 718 124 C702 136 718 152 710 170 C698 188 666 198 636 196 C606 194 584 176 588 154 C592 136 580 94 598 76 Z" />
-      {/* Africa */}
-      <path d="M594 218 C646 204 714 214 756 248 C786 272 812 316 802 356 C788 398 758 438 740 486 C724 524 696 544 674 528 C656 504 652 464 644 422 C634 378 594 352 576 314 C562 280 566 232 594 218 Z" />
-      {/* Madagascar */}
-      <path d="M776 452 C788 446 796 464 790 488 C784 508 770 506 768 484 C768 468 770 458 776 452 Z" />
-      {/* Asia, Arabian Peninsula, Indian Subcontinent & East Asia */}
-      <path d="M736 92 C826 62 968 58 1106 84 C1184 100 1248 128 1266 164 C1274 186 1236 208 1196 226 C1164 242 1144 274 1112 296 C1084 316 1046 318 1022 298 C1002 280 992 316 972 346 C958 368 940 364 928 340 C914 312 894 288 866 286 C844 284 834 314 812 316 C790 318 774 290 756 266 C738 240 720 202 722 162 C724 128 718 100 736 92 Z" />
-      {/* Sri Lanka */}
-      <path d="M956 364 C964 364 968 378 962 384 C954 384 950 370 956 364 Z" />
-      {/* Japan */}
-      <path d="M1196 204 C1214 190 1228 204 1222 228 C1214 252 1192 266 1184 250 C1182 232 1186 214 1196 204 Z" />
-      {/* Maritime SE Asia */}
-      <path d="M1032 348 C1058 340 1094 348 1106 366 C1094 382 1054 382 1032 364 Z" />
-      <path d="M1126 336 C1154 330 1188 340 1196 358 C1178 372 1142 368 1126 352 Z" />
-      {/* Australia */}
-      <path d="M1124 446 C1172 424 1238 430 1270 462 C1292 488 1282 536 1244 558 C1202 580 1146 568 1118 534 C1098 506 1098 462 1124 446 Z" />
-      {/* New Zealand */}
-      <path d="M1316 544 C1328 538 1338 552 1330 572 C1320 590 1304 584 1306 566 C1308 554 1310 548 1316 544 Z" />
-    </svg>
-  );
-}
+import WorldMapWatermark from './WorldMapWatermark';
 
 function DiagonalWhiteBands() {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1440 900"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
-    >
-      {/* 3 descending parallel white stripes pushed higher up behind containers */}
-      <polygon fill="#FFFFFF" points="817,285 1057,285 860,900 620,900" />
-      <polygon fill="#FFFFFF" points="1031,480 1231,480 1095,900 895,900" />
-      <polygon fill="#FFFFFF" points="1238,565 1398,565 1290,900 1130,900" />
-    </svg>
+    <>
+      {/* Desktop: 3 descending parallel white stripes behind containers */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+      >
+        <polygon fill="#FFFFFF" points="817,285 1057,285 860,900 620,900" />
+        <polygon fill="#FFFFFF" points="1049,425 1249,425 1095,900 895,900" />
+        <polygon fill="#FFFFFF" points="1238,565 1398,565 1290,900 1130,900" />
+      </svg>
+
+      {/* Mobile/Tablet: matching 3 descending parallel white stripes positioned right & below body copy */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 400 100"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[88px] w-full sm:h-[118px] lg:hidden"
+      >
+        <polygon fill="#FFFFFF" points="236,0 292,0 258,100 202,100" />
+        <polygon fill="#FFFFFF" points="282,36 334,36 312,100 260,100" />
+        <polygon fill="#FFFFFF" points="334,58 382,58 368,100 320,100" />
+      </svg>
+    </>
   );
 }
 
@@ -66,23 +37,23 @@ function WhatsAppBadge() {
     <span className="inline-flex items-center gap-1.5">
       <svg
         aria-hidden="true"
-        viewBox="0 0 32 32"
-        className="h-[19px] w-[19px] shrink-0 sm:h-[21px] sm:w-[21px]"
+        viewBox="0 0 48 48"
+        className="h-[20px] w-[20px] shrink-0 sm:h-[22px] sm:w-[22px]"
       >
-        <path
-          fill="#25D366"
-          d="M16 2.5C8.56 2.5 2.5 8.56 2.5 16c0 2.67.78 5.16 2.13 7.26L2.9 29.1l6.02-1.58A13.42 13.42 0 0 0 16 29.5c7.44 0 13.5-6.06 13.5-13.5S23.44 2.5 16 2.5Z"
-        />
-        <path
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-          d="M16 4.2A11.8 11.8 0 0 0 6.1 22.3l-.9 3.6 3.7-.96A11.8 11.8 0 1 0 16 4.2Z"
-        />
+        {/* Outer crisp white speech bubble */}
         <path
           fill="#FFFFFF"
-          d="M12.3 10.6c-.28 0-.72.1-1.1.52-.38.42-1.44 1.4-1.44 3.42 0 2.02 1.47 3.97 1.68 4.24.2.28 2.84 4.55 7.01 6.2 3.47 1.37 4.18 1.1 4.93 1.03.75-.07 2.43-.99 2.77-1.95.34-.96.34-1.78.24-1.95-.1-.17-.38-.27-.79-.48s-2.43-1.2-2.81-1.33c-.38-.14-.65-.21-.92.2-.28.42-1.06 1.34-1.3 1.61-.24.28-.48.31-.89.1-.41-.2-1.74-.64-3.32-2.05-1.23-1.1-2.06-2.45-2.3-2.86-.24-.42-.03-.64.18-.85.19-.19.41-.48.62-.72.2-.24.27-.41.41-.69.14-.27.07-.51-.03-.72-.1-.2-.9-2.22-1.27-3.03-.32-.72-.66-.64-.92-.65Z"
+          d="M6.57 33.44A20.5 20.5 0 1 1 14.56 41.43L5.6 43.62A1.3 1.3 0 0 1 4.38 42.4Z"
+        />
+        {/* Inner official WhatsApp green speech bubble */}
+        <path
+          fill="#25D366"
+          d="M9.99 32.91A17.3 17.3 0 1 1 15.09 38.01L8.92 39.51A0.45 0.45 0 0 1 8.49 39.08Z"
+        />
+        {/* Centered classic white telephone handset */}
+        <path
+          fill="#FFFFFF"
+          d="M15.23 17.09C16.98 14.55 20.62 13.76 22.52 15.03C23.23 15.58 23.39 16.53 22.76 18.11C22.28 19.07 21.57 19.46 21.17 20.65C20.46 23.26 20.54 25.4 21.41 26.59C22.6 27.46 24.74 27.54 27.35 26.83C28.54 26.43 28.93 25.72 29.89 25.24C31.47 24.61 32.42 24.77 32.97 25.48C34.24 27.38 33.45 31.02 30.91 32.77C26.96 34.51 21.49 33.48 18.01 29.99C14.52 26.51 13.49 21.04 15.23 17.09Z"
         />
       </svg>
       <span className="font-['Poppins',sans-serif] text-[13px] font-bold tracking-[-0.02em] text-[#1FA855] sm:text-sm">
@@ -130,7 +101,7 @@ function InstagramBadge() {
         />
         <circle cx="21.4" cy="10.6" r="1.3" fill="#FFFFFF" />
       </svg>
-      <span className="font-['Grand_Hotel',cursive] text-[20px] leading-none tracking-[0.01em] text-[#171717] sm:text-[22px]">
+      <span className="-translate-y-[1px] font-['Grand_Hotel',cursive] text-[20px] leading-none tracking-[0.01em] text-[#171717] sm:text-[22px]">
         Instagram
       </span>
     </span>
@@ -380,24 +351,15 @@ export default function AboutSection({ jiggleSignal = 0 }) {
       {/* Subtle World Map Silhouette Watermark */}
       <WorldMapWatermark />
 
-      {/* Three Slanted White Geometric Stripes on Lower-Right */}
+      {/* Three Slanted White Geometric Stripes (Desktop & Mobile) */}
       <DiagonalWhiteBands />
-
-      {/* Mobile Bottom-Only White Geometric Corner (Never Behind White Text) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[128px] -z-0 bg-white/95 lg:hidden"
-        style={{
-          clipPath: 'polygon(34% 28%, 100% 0%, 100% 100%, 0% 100%)',
-        }}
-      />
 
       {/* Suspended Twin Red Containers + Sleek Metallic Hoist Cables Moving Together */}
       <div
         ref={containersRef}
         aria-hidden="true"
         style={{ transformOrigin: '52% 0%' }}
-        className="pointer-events-none relative z-10 mx-auto mt-12 w-[90%] max-w-[520px] will-change-transform lg:absolute lg:mx-0 lg:right-[0.5%] lg:top-[52px] lg:mt-0 lg:w-[60%] lg:max-w-[920px] xl:right-[1%] xl:top-[68px] xl:w-[61.5%] xl:max-w-[950px]"
+        className="pointer-events-none relative z-10 mx-auto mt-2 w-[90%] max-w-[520px] will-change-transform lg:absolute lg:mx-0 lg:right-[0.5%] lg:top-[18px] lg:mt-0 lg:w-[56%] lg:max-w-[920px] xl:right-[1%] xl:top-[18px] xl:w-[60%] xl:max-w-[950px]"
       >
         {/* Crisp Metallic Steel Hoist Cables Seated Directly Into Pulley Sheaves */}
         <svg
@@ -453,10 +415,10 @@ export default function AboutSection({ jiggleSignal = 0 }) {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 pb-20 pt-4 sm:px-10 sm:pb-20 sm:pt-6 lg:px-14 lg:pb-6 lg:pl-[64px] lg:pt-20 xl:pl-[76px] xl:pt-24">
+      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 pb-28 pt-4 sm:px-10 sm:pb-20 sm:pt-6 lg:px-14 lg:pb-12 lg:pl-[64px] lg:pt-24 xl:pb-14 xl:pl-[76px] xl:pt-28">
         {/* Constrained Left Copy Column Clear of Containers & White Stripes */}
         <div className="my-auto w-full max-w-[500px] py-2 lg:my-auto lg:w-[36%] lg:max-w-[415px] lg:py-2 xl:w-[35%] xl:max-w-[435px]">
-          {/* About US Heading with Dot and White Rule */}
+          {/* About Us Heading with Dot and White Rule */}
           <div className="about-reveal opacity-0">
             <h2
               id="about-heading"
@@ -465,7 +427,7 @@ export default function AboutSection({ jiggleSignal = 0 }) {
                 fontSize: 'clamp(3rem, 2.2rem + 3vw, 4.75rem)',
               }}
             >
-              <span>About US</span>
+              <span>About Us</span>
               <span
                 aria-hidden="true"
                 className="ml-1.5 inline-block h-[0.23em] w-[0.23em] rounded-full bg-white"
@@ -513,18 +475,18 @@ export default function AboutSection({ jiggleSignal = 0 }) {
           </div>
         </div>
 
-        {/* Bottom-Right Yellow Gold Social Strip (Right Half Below Containers) */}
-        <div className="about-reveal mb-1 mt-4 flex justify-center opacity-0 sm:mb-2 lg:mb-4 lg:ml-auto lg:mt-2 lg:w-1/2 lg:justify-end lg:pr-16 xl:mb-5 xl:pr-20">
+        {/* Bottom-Right Yellow Gold Social Strip (Hidden on Mobile < sm, Visible Tablet/Desktop >= sm) */}
+        <div className="about-reveal mb-0 mt-7 hidden justify-center opacity-0 sm:mb-1 sm:mt-8 sm:flex lg:mb-1 lg:ml-auto lg:mt-2 lg:w-1/2 lg:justify-end lg:pr-16 xl:mb-2 xl:pr-20">
           <div
             aria-label="Connect with Setuvane International LLP on social media"
-            className="inline-flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-2.5 rounded-2xl bg-[#E9C149]/95 px-4 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.18)] backdrop-blur-[2px] sm:flex-nowrap sm:gap-0 sm:divide-x sm:divide-[#94741B]/45 sm:px-2.5 sm:py-3"
+            className="inline-flex items-center divide-x divide-[#94741B]/45 rounded-2xl bg-[#E9C149]/95 px-2.5 py-3 shadow-[0_8px_24px_rgba(15,23,42,0.18)] backdrop-blur-[2px]"
           >
             {SOCIAL_ITEMS.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
                 aria-label={item.name}
-                className="inline-flex shrink-0 items-center justify-center px-2 transition-transform duration-150 hover:scale-105 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] sm:px-3 lg:px-2.5 xl:px-3.5"
+                className="inline-flex min-h-[24px] shrink-0 items-center justify-center px-3 transition-transform duration-150 hover:scale-105 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] lg:px-2.5 xl:px-3.5"
               >
                 {item.render()}
               </a>
@@ -532,6 +494,40 @@ export default function AboutSection({ jiggleSignal = 0 }) {
           </div>
         </div>
       </div>
+      {/* Bottom Maritime Ocean Wave Bridge Connecting Into Products Ocean Video */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 80"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[38px] w-full sm:h-[46px] lg:h-[54px]"
+      >
+        <defs>
+          <linearGradient id="about-products-mid-wave" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#09427C" stopOpacity="0.48" />
+            <stop offset="50%" stopColor="#043764" stopOpacity="0.58" />
+            <stop offset="100%" stopColor="#033258" stopOpacity="0.62" />
+          </linearGradient>
+          <linearGradient id="about-products-front-wave" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#032F52" />
+            <stop offset="50%" stopColor="#023052" />
+            <stop offset="100%" stopColor="#022B4A" />
+          </linearGradient>
+        </defs>
+        <path
+          fill="url(#about-products-mid-wave)"
+          d="M0,34 C320,8 620,56 960,24 C1210,4 1345,30 1440,18 L1440,80 L0,80 Z"
+        />
+        <path
+          fill="url(#about-products-front-wave)"
+          d="M0,48 C300,22 600,66 940,36 C1200,14 1350,42 1440,30 L1440,80 L0,80 Z"
+        />
+        <path
+          fill="none"
+          stroke="rgba(186, 230, 253, 0.36)"
+          strokeWidth="1.6"
+          d="M0,48 C300,22 600,66 940,36 C1200,14 1350,42 1440,30"
+        />
+      </svg>
     </section>
   );
 }

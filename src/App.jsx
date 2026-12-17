@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import MaritimePreloader from './components/MaritimePreloader';
 import AboutSection from './components/AboutSection';
+import ProductsSection from './components/ProductsSection';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#top' },
@@ -26,7 +27,7 @@ function GlobalTradeIcon() {
     <svg
       aria-hidden="true"
       viewBox="0 0 48 48"
-      className="h-8 w-8 shrink-0 text-[#171717] sm:h-9 sm:w-9"
+      className="h-7 w-7 shrink-0 text-[#171717] sm:h-9 sm:w-9"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.7"
@@ -72,7 +73,7 @@ function ReliablePartnershipIcon() {
     <svg
       aria-hidden="true"
       viewBox="0 0 48 48"
-      className="h-8 w-8 shrink-0 text-[#171717] sm:h-9 sm:w-9"
+      className="h-7 w-7 shrink-0 text-[#171717] sm:h-9 sm:w-9"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.55"
@@ -109,7 +110,7 @@ function CommitmentQualityIcon() {
     <svg
       aria-hidden="true"
       viewBox="0 0 48 48"
-      className="h-8 w-8 shrink-0 text-[#171717] sm:h-9 sm:w-9"
+      className="h-7 w-7 shrink-0 text-[#171717] sm:h-9 sm:w-9"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.55"
@@ -140,7 +141,7 @@ function StrongerTomorrowIcon() {
     <svg
       aria-hidden="true"
       viewBox="0 0 48 48"
-      className="h-8 w-8 shrink-0 text-[#171717] sm:h-9 sm:w-9"
+      className="h-7 w-7 shrink-0 text-[#171717] sm:h-9 sm:w-9"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.55"
@@ -185,6 +186,7 @@ const HERO_PILLARS = [
 export default function App() {
   const [introComplete, setIntroComplete] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileContactOpen, setMobileContactOpen] = useState(null);
   const [activeNav, setActiveNav] = useState('Home');
   const [hoveredNav, setHoveredNav] = useState(null);
   const [isOverBlue, setIsOverBlue] = useState(false);
@@ -194,6 +196,7 @@ export default function App() {
   const navIndicatorRef = useRef(null);
   const navItemRefs = useRef({});
   const indicatorReadyRef = useRef(false);
+  const floatingContactRef = useRef(null);
 
   const targetNav = hoveredNav ?? activeNav;
   const targetNavRef = useRef(targetNav);
@@ -290,17 +293,53 @@ export default function App() {
   useEffect(() => {
     const updateScrollState = () => {
       const aboutEl = document.getElementById('about');
-      if (aboutEl) {
-        const aboutTop = aboutEl.getBoundingClientRect().top;
-        setActiveNav(aboutTop <= window.innerHeight * 0.45 ? 'About Us' : 'Home');
-        setIsOverBlue(aboutTop <= 56);
+      const productsEl = document.getElementById('products');
+      const productsBannerEl = document.getElementById('products-video-banner');
+
+      const threshold = window.innerHeight * 0.45;
+      const aboutTop = aboutEl ? aboutEl.getBoundingClientRect().top : Infinity;
+      const productsTop = productsEl
+        ? productsEl.getBoundingClientRect().top
+        : Infinity;
+
+      const atPageBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+
+      if (productsTop <= threshold || atPageBottom) {
+        setActiveNav('Products');
+      } else if (aboutTop <= threshold) {
+        setActiveNav('About Us');
+      } else {
+        setActiveNav('Home');
       }
+
+      const headerOverAbout = aboutTop <= 72 && productsTop > 72;
+      const bannerRect = productsBannerEl?.getBoundingClientRect();
+      const headerOverVideoBanner = Boolean(
+        bannerRect && bannerRect.top <= 72 && bannerRect.bottom > 72
+      );
+      setIsOverBlue(headerOverAbout || headerOverVideoBanner);
     };
 
     updateScrollState();
     window.addEventListener('scroll', updateScrollState, { passive: true });
     return () => window.removeEventListener('scroll', updateScrollState);
   }, []);
+
+  useEffect(() => {
+    if (!mobileContactOpen) return undefined;
+    const handleOutside = (event) => {
+      if (
+        floatingContactRef.current &&
+        !floatingContactRef.current.contains(event.target)
+      ) {
+        setMobileContactOpen(null);
+      }
+    };
+    document.addEventListener('pointerdown', handleOutside);
+    return () => document.removeEventListener('pointerdown', handleOutside);
+  }, [mobileContactOpen]);
 
   useLayoutEffect(() => {
     if (!introComplete || !heroRef.current) return undefined;
@@ -338,36 +377,30 @@ export default function App() {
 
       {/* Persistent Transparent Header Across Home & About Sections */}
       <header className="fixed inset-x-0 top-0 z-40 w-full bg-transparent">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-3.5 sm:px-10 lg:px-14 lg:py-5">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-3.5 sm:px-8 lg:px-14 lg:py-5">
           {/* Official Setuvane S-Bridge Emblem + Adaptive Company Lettering */}
           <a
             href="#top"
             onClick={(e) =>
               handleNavClick(e, { label: 'Home', href: '#top' })
             }
-            className="hero-stagger flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2415E8] focus-visible:ring-offset-2"
+            className="hero-stagger flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2415E8] focus-visible:ring-offset-2 sm:gap-3"
           >
             <img
               src="/images/setuvane-logo-mark.png"
               alt="Setuvane International LLP logo"
-              className={`h-10 w-10 shrink-0 object-contain transition-[filter] duration-300 sm:h-11 sm:w-11 ${
-                isOverBlue
-                  ? 'drop-shadow-[0_0_8px_rgba(255,255,255,0.65)]'
-                  : ''
-              }`}
+              className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
             />
             <span className="flex flex-col leading-[1.15]">
               <span
-                className={`font-sans text-[0.95rem] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 sm:text-[1.05rem] ${
-                  isOverBlue ? 'text-white' : 'text-[#0C2138]'
-                }`}
+                className={`font-sans text-[0.875rem] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 sm:text-[0.95rem] lg:text-[1.05rem] ${isOverBlue ? 'text-white' : 'text-[#0C2138]'
+                  }`}
               >
                 SETUVANE
               </span>
               <span
-                className={`font-sans text-[0.75rem] font-medium uppercase tracking-[0.12em] transition-colors duration-300 sm:text-[0.85rem] ${
-                  isOverBlue ? 'text-white/90' : 'text-[#0C2138]/85'
-                }`}
+                className={`font-sans text-[0.6875rem] font-medium uppercase tracking-[0.12em] transition-colors duration-300 sm:text-[0.75rem] lg:text-[0.85rem] ${isOverBlue ? 'text-white/90' : 'text-[#0C2138]/85'
+                  }`}
               >
                 INTERNATIONAL LLP
               </span>
@@ -379,7 +412,7 @@ export default function App() {
             ref={navRef}
             aria-label="Primary navigation"
             onMouseLeave={() => setHoveredNav(null)}
-            className="hero-stagger relative hidden items-center gap-1 rounded-full bg-white px-5 py-1 shadow-[0_2px_14px_rgba(15,23,42,0.08)] md:flex lg:gap-2 lg:px-6"
+            className="hero-stagger relative hidden items-center gap-0.5 rounded-full bg-white px-3 py-1 shadow-[0_2px_14px_rgba(15,23,42,0.08)] md:flex lg:gap-2 lg:px-6"
           >
             <span
               ref={navIndicatorRef}
@@ -399,11 +432,10 @@ export default function App() {
                   onFocus={() => setHoveredNav(link.label)}
                   onBlur={() => setHoveredNav(null)}
                   onClick={(e) => handleNavClick(e, link)}
-                  className={`whitespace-nowrap rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 lg:px-5 ${
-                    isHighlighted
+                  className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[0.85rem] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 lg:px-5 lg:text-[0.95rem] ${isHighlighted
                       ? 'text-[#991B2B]'
                       : 'text-[#171717] hover:text-[#991B2B]'
-                  }`}
+                    }`}
                 >
                   <span
                     ref={(el) => {
@@ -418,10 +450,10 @@ export default function App() {
           </nav>
 
           {/* Burgundy CONTACT US Pill + Mobile Menu Button */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <a
               href="#contact"
-              className="hidden rounded-full bg-[#991B2B] px-8 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white shadow-sm transition-colors duration-150 hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-full bg-[#991B2B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white shadow-sm transition-colors duration-150 hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 sm:inline-flex lg:px-8"
             >
               CONTACT US
             </a>
@@ -457,11 +489,10 @@ export default function App() {
                     href={link.href}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={(e) => handleNavClick(e, link, true)}
-                    className={`rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${
-                      isActive
+                    className={`rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${isActive
                         ? 'bg-[#991B2B]/10 font-medium text-[#991B2B]'
                         : 'font-normal text-[#171717] hover:bg-slate-50'
-                    }`}
+                      }`}
                   >
                     {link.label}
                   </a>
@@ -558,23 +589,24 @@ export default function App() {
               <h1
                 className="font-display font-bold uppercase leading-[0.85] tracking-[0.02em] text-[#2415E8]"
                 style={{
-                  fontSize: 'clamp(5.25rem, 3.2rem + 6.5vw, 8.75rem)',
-                  textShadow: '4px 6px 10px rgba(0, 0, 0, 0.28)',
+                  fontSize: 'clamp(3.75rem, 2.2rem + 7.5vw, 8.75rem)',
+                  textShadow:
+                    '6px 9px 14px rgba(0, 0, 0, 0.42), 2px 3px 6px rgba(15, 23, 42, 0.22)',
                 }}
               >
                 SETUVANE
               </h1>
-              <div className="mt-1.5 flex items-center gap-2.5 sm:gap-4">
+              <div className="mt-1.5 flex items-center gap-2 sm:gap-4">
                 <span
                   className="whitespace-nowrap font-display font-bold uppercase leading-[0.9] tracking-[0.025em] text-[#39A9E8]"
                   style={{
-                    fontSize: 'clamp(2.45rem, 1.45rem + 3.2vw, 4.25rem)',
+                    fontSize: 'clamp(1.75rem, 1.05rem + 3.5vw, 4.25rem)',
                   }}
                 >
                   INTERNATIONAL LLP
                 </span>
                 <ArrowUpRight
-                  className="h-9 w-9 shrink-0 text-[#39A9E8] sm:h-11 sm:w-11 lg:h-[52px] lg:w-[52px]"
+                  className="h-7 w-7 shrink-0 text-[#39A9E8] sm:h-11 sm:w-11 lg:h-[52px] lg:w-[52px]"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
@@ -607,7 +639,10 @@ export default function App() {
             >
               <a
                 href="#products"
-                className="inline-flex items-center gap-3.5 rounded-full bg-[#991B2B] px-8 py-3 text-sm font-medium uppercase tracking-[0.08em] text-white shadow-sm transition-colors duration-150 hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 sm:text-[0.9375rem]"
+                onClick={(e) =>
+                  handleNavClick(e, { label: 'Products', href: '#products' })
+                }
+                className="inline-flex items-center gap-3 rounded-full bg-[#991B2B] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.08em] text-white shadow-sm transition-colors duration-150 hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 sm:gap-3.5 sm:px-8 sm:py-3 sm:text-[0.9375rem]"
               >
                 <span>EXPLORE OUR OFFERINGS</span>
                 <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} aria-hidden="true" />
@@ -617,19 +652,19 @@ export default function App() {
         </main>
 
         {/* Bottom Subtle Translucent Feature Strip (Flush Left & Ended at Ship Half) */}
-        <footer className="relative z-20 mx-auto w-full max-w-[1440px] px-6 pb-16 pt-0 sm:px-10 sm:pb-16 md:pb-6 lg:pb-8 lg:pl-[76px] lg:pr-14">
+        <footer className="relative z-20 mx-auto w-full max-w-[1440px] px-4 pb-[72px] pt-0 sm:px-8 sm:pb-16 md:pb-6 md:pr-24 lg:pb-8 lg:pl-[76px] lg:pr-14">
           <div
-            className={`hero-stagger grid w-full grid-cols-2 bg-white/35 px-2.5 py-2.5 backdrop-blur-[4px] lg:inline-flex lg:w-auto lg:max-w-[780px] lg:items-center lg:divide-x lg:divide-black lg:pl-0 lg:pr-5 lg:py-3 ${introComplete ? '' : 'opacity-0'
+            className={`hero-stagger grid w-full grid-cols-2 gap-x-2 gap-y-1 bg-white/35 px-2.5 py-2.5 backdrop-blur-[4px] sm:gap-0 lg:inline-flex lg:w-auto lg:max-w-[780px] lg:items-center lg:divide-x lg:divide-black lg:pl-0 lg:pr-5 lg:py-3 ${introComplete ? '' : 'opacity-0'
               }`}
           >
             {HERO_PILLARS.map(({ Icon, line1, line2 }, index) => (
               <div
                 key={line1}
-                className={`flex items-center gap-2.5 px-2 py-1.5 sm:gap-2.5 lg:py-0 ${index === 0 ? 'lg:pl-0 lg:pr-5' : 'lg:px-5'
+                className={`flex min-w-0 items-center gap-1.5 px-1 py-1.5 sm:gap-2.5 sm:px-2 lg:py-0 ${index === 0 ? 'lg:pl-0 lg:pr-5' : 'lg:px-5'
                   } ${index === HERO_PILLARS.length - 1 ? 'lg:pr-0' : ''}`}
               >
                 <Icon />
-                <span className="whitespace-nowrap text-[0.78rem] font-medium leading-snug text-[#171717] sm:text-[0.875rem]">
+                <span className="min-w-0 text-[0.6875rem] font-medium leading-tight text-[#171717] sm:whitespace-nowrap sm:text-[0.875rem] sm:leading-snug">
                   <span className="block">{line1}</span>
                   <span className="block">{line2}</span>
                 </span>
@@ -643,37 +678,78 @@ export default function App() {
       {/* About Us Section Directly Below Hero */}
       <AboutSection jiggleSignal={aboutJiggleSignal} />
 
+      {/* Products Section Directly Below About Us */}
+      <ProductsSection />
+
       {/* Persistent Floating Contact Buttons Across All Pages */}
       <div
-        className={`fixed bottom-3 right-4 z-40 flex flex-row items-center gap-2.5 transition-opacity duration-300 md:bottom-8 md:right-8 md:flex-col md:items-end md:gap-3.5 ${
-          introComplete ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
+        ref={floatingContactRef}
+        className={`fixed bottom-3 left-1/2 z-40 flex -translate-x-1/2 flex-row items-center gap-2.5 transition-opacity duration-300 md:bottom-8 md:left-auto md:right-8 md:translate-x-0 md:flex-col md:items-end md:gap-3.5 ${introComplete ? 'opacity-100' : 'pointer-events-none opacity-0'
+          }`}
       >
-        <a
-          href="mailto:info@setuvane.com"
-          aria-label="Email info@setuvane.com"
-          className="group relative block h-10 w-10 focus-visible:outline-none md:h-12 md:w-12"
-        >
-          <span className="pointer-events-none absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-full border border-white/25 bg-[#0F172A]/90 px-4 py-2 text-xs font-medium tracking-wide text-white opacity-0 shadow-lg backdrop-blur-md transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none md:block md:text-[0.8125rem]">
+        <div className="group relative h-10 w-10 md:h-12 md:w-12">
+          <a
+            href="mailto:info@setuvane.com"
+            tabIndex={mobileContactOpen === 'mail' ? 0 : -1}
+            className={`absolute right-full top-1/2 mr-1.5 -translate-y-1/2 whitespace-nowrap rounded-full border border-white/25 bg-[#0F172A]/95 px-2 py-1 text-[10px] font-medium tracking-normal text-white shadow-lg backdrop-blur-md transition-all duration-200 motion-reduce:transition-none sm:mr-2 sm:px-2.5 sm:py-1.5 sm:text-[11px] sm:tracking-wide md:pointer-events-none md:mr-3 md:px-4 md:py-2 md:text-[0.8125rem] md:group-hover:translate-x-0 md:group-hover:opacity-100 md:group-focus-within:translate-x-0 md:group-focus-within:opacity-100 ${mobileContactOpen === 'mail'
+                ? 'pointer-events-auto translate-x-0 opacity-100'
+                : 'pointer-events-none translate-x-2 opacity-0'
+              }`}
+          >
             info@setuvane.com
-          </span>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#E9B943] text-white shadow-[0_6px_18px_rgba(15,23,42,0.22)] ring-2 ring-[#E9B943] transition-transform duration-200 group-hover:scale-105 group-focus-visible:ring-[#171717] group-focus-visible:ring-offset-2 motion-reduce:transition-none md:h-12 md:w-12">
-            <Mail className="h-4 w-4 md:h-5 md:w-5" strokeWidth={2} aria-hidden="true" />
-          </span>
-        </a>
+          </a>
+          <a
+            href="mailto:info@setuvane.com"
+            aria-label="Email info@setuvane.com"
+            aria-expanded={mobileContactOpen === 'mail'}
+            onClick={(event) => {
+              if (
+                window.matchMedia('(max-width: 767px)').matches &&
+                mobileContactOpen !== 'mail'
+              ) {
+                event.preventDefault();
+                setMobileContactOpen('mail');
+              }
+            }}
+            className="block h-full w-full rounded-full focus-visible:outline-none"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#E9B943] text-white shadow-[0_6px_18px_rgba(15,23,42,0.22)] ring-2 ring-[#E9B943] transition-transform duration-200 group-hover:scale-105 group-focus-within:ring-[#171717] group-focus-within:ring-offset-2 motion-reduce:transition-none md:h-12 md:w-12">
+              <Mail className="h-4 w-4 md:h-5 md:w-5" strokeWidth={2} aria-hidden="true" />
+            </span>
+          </a>
+        </div>
 
-        <a
-          href="tel:+919876543210"
-          aria-label="Call +91 98765 43210"
-          className="group relative block h-10 w-10 focus-visible:outline-none md:h-12 md:w-12"
-        >
-          <span className="pointer-events-none absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-full border border-white/25 bg-[#0F172A]/90 px-4 py-2 text-xs font-medium tracking-wide text-white opacity-0 shadow-lg backdrop-blur-md transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none md:block md:text-[0.8125rem]">
+        <div className="group relative h-10 w-10 md:h-12 md:w-12">
+          <a
+            href="tel:+919876543210"
+            tabIndex={mobileContactOpen === 'phone' ? 0 : -1}
+            className={`absolute left-full top-1/2 ml-1.5 -translate-y-1/2 whitespace-nowrap rounded-full border border-white/25 bg-[#0F172A]/95 px-2 py-1 text-[10px] font-medium tracking-normal text-white shadow-lg backdrop-blur-md transition-all duration-200 motion-reduce:transition-none sm:ml-2 sm:px-2.5 sm:py-1.5 sm:text-[11px] sm:tracking-wide md:pointer-events-none md:left-auto md:right-full md:ml-0 md:mr-3 md:px-4 md:py-2 md:text-[0.8125rem] md:group-hover:translate-x-0 md:group-hover:opacity-100 md:group-focus-within:translate-x-0 md:group-focus-within:opacity-100 ${mobileContactOpen === 'phone'
+                ? 'pointer-events-auto translate-x-0 opacity-100'
+                : 'pointer-events-none -translate-x-2 opacity-0 md:translate-x-2'
+              }`}
+          >
             +91 98765 43210
-          </span>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#E9B943] text-white shadow-[0_6px_18px_rgba(15,23,42,0.22)] ring-2 ring-[#E9B943] transition-transform duration-200 group-hover:scale-105 group-focus-visible:ring-[#171717] group-focus-visible:ring-offset-2 motion-reduce:transition-none md:h-12 md:w-12">
-            <Phone className="h-4 w-4 md:h-5 md:w-5" strokeWidth={2} aria-hidden="true" />
-          </span>
-        </a>
+          </a>
+          <a
+            href="tel:+919876543210"
+            aria-label="Call +91 98765 43210"
+            aria-expanded={mobileContactOpen === 'phone'}
+            onClick={(event) => {
+              if (
+                window.matchMedia('(max-width: 767px)').matches &&
+                mobileContactOpen !== 'phone'
+              ) {
+                event.preventDefault();
+                setMobileContactOpen('phone');
+              }
+            }}
+            className="block h-full w-full rounded-full focus-visible:outline-none"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#E9B943] text-white shadow-[0_6px_18px_rgba(15,23,42,0.22)] ring-2 ring-[#E9B943] transition-transform duration-200 group-hover:scale-105 group-focus-within:ring-[#171717] group-focus-within:ring-offset-2 motion-reduce:transition-none md:h-12 md:w-12">
+              <Phone className="h-4 w-4 md:h-5 md:w-5" strokeWidth={2} aria-hidden="true" />
+            </span>
+          </a>
+        </div>
       </div>
     </div>
   );
