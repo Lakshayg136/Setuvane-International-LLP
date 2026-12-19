@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import MaritimePreloader from './components/MaritimePreloader';
 import AboutSection from './components/AboutSection';
+import ProductsSection from './components/ProductsSection';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#top' },
@@ -188,7 +189,6 @@ export default function App() {
   const [activeNav, setActiveNav] = useState('Home');
   const [hoveredNav, setHoveredNav] = useState(null);
   const [isOverBlue, setIsOverBlue] = useState(false);
-  const [aboutJiggleSignal, setAboutJiggleSignal] = useState(0);
   const heroRef = useRef(null);
   const navRef = useRef(null);
   const navIndicatorRef = useRef(null);
@@ -266,9 +266,6 @@ export default function App() {
 
   const handleNavClick = useCallback((event, link, closeMobile = false) => {
     setActiveNav(link.label);
-    if (link.label === 'About Us') {
-      setAboutJiggleSignal((n) => n + 1);
-    }
     if (closeMobile) {
       setMobileMenuOpen(false);
     }
@@ -290,11 +287,23 @@ export default function App() {
   useEffect(() => {
     const updateScrollState = () => {
       const aboutEl = document.getElementById('about');
-      if (aboutEl) {
-        const aboutTop = aboutEl.getBoundingClientRect().top;
-        setActiveNav(aboutTop <= window.innerHeight * 0.45 ? 'About Us' : 'Home');
-        setIsOverBlue(aboutTop <= 56);
+      const productsEl = document.getElementById('products');
+
+      const aboutTop = aboutEl ? aboutEl.getBoundingClientRect().top : Infinity;
+      const productsTop = productsEl
+        ? productsEl.getBoundingClientRect().top
+        : Infinity;
+      const vhMid = window.innerHeight * 0.45;
+
+      if (productsTop <= vhMid) {
+        setActiveNav('Products');
+      } else if (aboutTop <= vhMid) {
+        setActiveNav('About Us');
+      } else {
+        setActiveNav('Home');
       }
+
+      setIsOverBlue(aboutTop <= 56);
     };
 
     updateScrollState();
@@ -338,8 +347,8 @@ export default function App() {
 
       {/* Persistent Transparent Header Across Home & About Sections */}
       <header className="fixed inset-x-0 top-0 z-40 w-full bg-transparent">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-3.5 sm:px-10 lg:px-14 lg:py-5">
-          {/* Official Setuvane S-Bridge Emblem + Adaptive Company Lettering */}
+        <div className="mx-auto flex max-w-[92rem] items-center justify-between px-6 py-3.5 sm:px-10 lg:px-14 lg:py-5">
+          {/* Adaptive Setuvane S-Bridge Emblem (Black on Light, White on Dark) + Company Lettering */}
           <a
             href="#top"
             onClick={(e) =>
@@ -347,27 +356,31 @@ export default function App() {
             }
             className="hero-stagger flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2415E8] focus-visible:ring-offset-2"
           >
-            <img
-              src="/images/setuvane-logo-mark.png"
-              alt="Setuvane International LLP logo"
-              className={`h-10 w-10 shrink-0 object-contain transition-[filter] duration-300 sm:h-11 sm:w-11 ${
-                isOverBlue
-                  ? 'drop-shadow-[0_0_8px_rgba(255,255,255,0.65)]'
-                  : ''
-              }`}
-            />
+            <span className="relative block h-10 w-10 shrink-0 sm:h-11 sm:w-11">
+              <img
+                src="/images/setuvane-logo-black.png"
+                alt="Setuvane International LLP logo"
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${isOverBlue ? 'opacity-0' : 'opacity-100'
+                  }`}
+              />
+              <img
+                src="/images/setuvane-logo-white.png"
+                alt=""
+                aria-hidden="true"
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${isOverBlue ? 'opacity-100' : 'opacity-0'
+                  }`}
+              />
+            </span>
             <span className="flex flex-col leading-[1.15]">
               <span
-                className={`font-sans text-[0.95rem] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 sm:text-[1.05rem] ${
-                  isOverBlue ? 'text-white' : 'text-[#0C2138]'
-                }`}
+                className={`font-sans text-[0.95rem] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 sm:text-[1.05rem] ${isOverBlue ? 'text-white' : 'text-[#171717]'
+                  }`}
               >
                 SETUVANE
               </span>
               <span
-                className={`font-sans text-[0.75rem] font-medium uppercase tracking-[0.12em] transition-colors duration-300 sm:text-[0.85rem] ${
-                  isOverBlue ? 'text-white/90' : 'text-[#0C2138]/85'
-                }`}
+                className={`font-sans text-[0.75rem] font-medium uppercase tracking-[0.12em] transition-colors duration-300 sm:text-[0.85rem] ${isOverBlue ? 'text-white/90' : 'text-[#171717]/80'
+                  }`}
               >
                 INTERNATIONAL LLP
               </span>
@@ -399,11 +412,10 @@ export default function App() {
                   onFocus={() => setHoveredNav(link.label)}
                   onBlur={() => setHoveredNav(null)}
                   onClick={(e) => handleNavClick(e, link)}
-                  className={`whitespace-nowrap rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 lg:px-5 ${
-                    isHighlighted
-                      ? 'text-[#991B2B]'
-                      : 'text-[#171717] hover:text-[#991B2B]'
-                  }`}
+                  className={`whitespace-nowrap rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 lg:px-5 ${isHighlighted
+                    ? 'text-[#991B2B]'
+                    : 'text-[#171717] hover:text-[#991B2B]'
+                    }`}
                 >
                   <span
                     ref={(el) => {
@@ -457,11 +469,10 @@ export default function App() {
                     href={link.href}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={(e) => handleNavClick(e, link, true)}
-                    className={`rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${
-                      isActive
-                        ? 'bg-[#991B2B]/10 font-medium text-[#991B2B]'
-                        : 'font-normal text-[#171717] hover:bg-slate-50'
-                    }`}
+                    className={`rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${isActive
+                      ? 'bg-[#991B2B]/10 font-medium text-[#991B2B]'
+                      : 'font-normal text-[#171717] hover:bg-slate-50'
+                      }`}
                   >
                     {link.label}
                   </a>
@@ -492,12 +503,12 @@ export default function App() {
         {/* Background Ship Image (Original User File, Compactly Sized on Right) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 top-0 -z-20 overflow-hidden md:left-[16%] md:top-[8%]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-0 -z-20 overflow-hidden md:left-[14%] md:top-[3%]"
           style={{
             WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, black 20%, black 92%, rgba(0,0,0,0.5) 97%, transparent 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 20%, black 85%, rgba(0,0,0,0.4) 95%, transparent 100%)',
             maskImage:
-              'linear-gradient(to bottom, transparent 0%, black 20%, black 92%, rgba(0,0,0,0.5) 97%, transparent 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 20%, black 85%, rgba(0,0,0,0.4) 95%, transparent 100%)',
           }}
         >
           <img
@@ -528,11 +539,33 @@ export default function App() {
           }}
         />
 
+        {/* Seamless Bottom Edge Blend into About Us Blue (Preserves Left White Pillar Backdrop) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-28 md:block"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgba(7, 96, 227, 0) 0%, rgba(7, 96, 227, 0.42) 55%, #0760E3 100%)',
+            WebkitMaskImage:
+              'linear-gradient(90deg, transparent 0%, transparent 46%, rgba(0,0,0,0.35) 58%, black 72%, black 100%)',
+            maskImage:
+              'linear-gradient(90deg, transparent 0%, transparent 46%, rgba(0,0,0,0.35) 58%, black 72%, black 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-16 md:hidden"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgba(7, 96, 227, 0) 0%, rgba(7, 96, 227, 0.55) 60%, #0760E3 100%)',
+          }}
+        />
+
         {/* Fixed Header Offset Spacer to Preserve Hero Vertical Proportions */}
-        <div aria-hidden="true" className="h-[68px] shrink-0 sm:h-[74px] lg:h-[84px]" />
+        <div aria-hidden="true" className="h-[68px] shrink-0 sm:h-[74px] lg:h-[5.25rem]" />
 
         {/* Main Hero Content */}
-        <main className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-2 pt-2 sm:px-10 lg:pl-[76px] lg:pr-14">
+        <main className="relative z-20 mx-auto flex w-full max-w-[92rem] flex-1 flex-col justify-center px-6 pb-2 pt-2 sm:px-10 lg:pl-[4.75rem] lg:pr-14">
           <div className="max-w-3xl">
             {/* Eyebrow: VALUE THAT TRAVELS • TRUST THAT LASTS ——— */}
             <div
@@ -607,6 +640,9 @@ export default function App() {
             >
               <a
                 href="#products"
+                onClick={(e) =>
+                  handleNavClick(e, { label: 'Products', href: '#products' })
+                }
                 className="inline-flex items-center gap-3.5 rounded-full bg-[#991B2B] px-8 py-3 text-sm font-medium uppercase tracking-[0.08em] text-white shadow-sm transition-colors duration-150 hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 sm:text-[0.9375rem]"
               >
                 <span>EXPLORE OUR OFFERINGS</span>
@@ -617,9 +653,9 @@ export default function App() {
         </main>
 
         {/* Bottom Subtle Translucent Feature Strip (Flush Left & Ended at Ship Half) */}
-        <footer className="relative z-20 mx-auto w-full max-w-[1440px] px-6 pb-16 pt-0 sm:px-10 sm:pb-16 md:pb-6 lg:pb-8 lg:pl-[76px] lg:pr-14">
+        <footer className="relative z-20 mx-auto w-full max-w-[92rem] px-6 pb-16 pt-0 sm:px-10 sm:pb-16 md:pb-6 lg:pb-8 lg:pl-[4.75rem] lg:pr-14">
           <div
-            className={`hero-stagger grid w-full grid-cols-2 bg-white/35 px-2.5 py-2.5 backdrop-blur-[4px] lg:inline-flex lg:w-auto lg:max-w-[780px] lg:items-center lg:divide-x lg:divide-black lg:pl-0 lg:pr-5 lg:py-3 ${introComplete ? '' : 'opacity-0'
+            className={`hero-stagger grid w-full grid-cols-2 bg-white/35 px-2.5 py-2.5 backdrop-blur-[4px] lg:inline-flex lg:w-auto lg:items-center lg:divide-x lg:divide-black lg:pl-0 lg:pr-5 lg:py-3 ${introComplete ? '' : 'opacity-0'
               }`}
           >
             {HERO_PILLARS.map(({ Icon, line1, line2 }, index) => (
@@ -641,13 +677,15 @@ export default function App() {
       </div>
 
       {/* About Us Section Directly Below Hero */}
-      <AboutSection jiggleSignal={aboutJiggleSignal} />
+      <AboutSection />
+
+      {/* Products Section: Interactive Showcase + 6-Card Catalog Grid */}
+      <ProductsSection />
 
       {/* Persistent Floating Contact Buttons Across All Pages */}
       <div
-        className={`fixed bottom-3 right-4 z-40 flex flex-row items-center gap-2.5 transition-opacity duration-300 md:bottom-8 md:right-8 md:flex-col md:items-end md:gap-3.5 ${
-          introComplete ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
+        className={`fixed bottom-3 right-4 z-40 flex flex-row items-center gap-2.5 transition-opacity duration-300 md:bottom-8 md:right-8 md:flex-col md:items-end md:gap-3.5 ${introComplete ? 'opacity-100' : 'pointer-events-none opacity-0'
+          }`}
       >
         <a
           href="mailto:info@setuvane.com"

@@ -1,0 +1,413 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+
+const PRODUCTS_DATA = [
+  {
+    id: 'coal',
+    name: 'Coal',
+    backdropWord: 'COAL',
+    category: 'Energy & Minerals',
+    headlineTag: 'High-Calorific Industrial Grade',
+    description:
+      'Carefully graded low-ash Indian thermal coal engineered for steady heat output, low moisture consistency, and dependable bulk vessel dispatch across international ports.',
+    highlights: ['Low Ash & Moisture', 'Consistent Sizing', 'Bulk Port Ready'],
+    heroImg: '/images/products/hero-coal.png',
+    heroAlt: 'Sculptural cluster of premium jet-black anthracite coal',
+    gradient:
+      'radial-gradient(circle at 52% 46%, #344156 0%, #1B2433 48%, #0C111B 100%)',
+    glowColor: 'rgba(233, 185, 67, 0.16)',
+    accentHex: '#E9B943',
+  },
+  {
+    id: 'foxnut',
+    name: 'Foxnut',
+    backdropWord: 'FOXNUT',
+    category: 'Superfoods & Agro',
+    headlineTag: 'GI-Origin Bihar Makhana',
+    description:
+      'Hand-harvested roasted lotus seeds selected for bold puff diameter, crisp texture, and airtight food-grade export packaging tailored for global wellness brands.',
+    highlights: ['Grade 5+ & 6 Suta', '100% Natural', 'Moisture-Locked Pack'],
+    heroImg: '/images/products/hero-foxnut.png',
+    heroAlt: 'Dark wood bowl brimming with roasted ivory foxnuts',
+    gradient:
+      'radial-gradient(circle at 52% 46%, #9B6131 0%, #6A3E1B 48%, #381E0A 100%)',
+    glowColor: 'rgba(253, 224, 155, 0.18)',
+    accentHex: '#FCD34D',
+  },
+  {
+    id: 'produce',
+    name: 'Fruits & Vegetables',
+    backdropWord: 'FRUITS &\nVEGETABLES',
+    category: 'Fresh Agro Produce',
+    headlineTag: 'Farm-to-Port Cold Chain',
+    description:
+      'Vine-ripened Alphonso mangoes, jewel pomegranates, crisp bananas, and seasonal greens sorted at origin and transported under calibrated cold-chain protocols.',
+    highlights: ['APEDA Registered', 'Pre-Cooled Lots', 'Air & Reefer Cargo'],
+    heroImg: '/images/products/hero-produce.png',
+    heroAlt: 'Fresh Indian mangoes, pomegranates, apples, bananas, and greens',
+    gradient:
+      'radial-gradient(circle at 52% 46%, #208A43 0%, #13612F 48%, #083318 100%)',
+    glowColor: 'rgba(163, 230, 53, 0.16)',
+    accentHex: '#86EFAC',
+  },
+  {
+    id: 'textile',
+    name: 'Textile',
+    backdropWord: 'TEXTILE',
+    category: 'Apparel & Fabrics',
+    headlineTag: 'Combed Cotton & Weaves',
+    description:
+      'Breathable long-staple Indian cotton, woven linen blends, and indigo twill produced with strict GSM tolerance and colorfast finishing for global garment houses.',
+    highlights: ['Custom GSM & Weave', 'Colorfast Dyes', 'Mill-Direct QC'],
+    heroImg: '/images/products/hero-textile.png',
+    heroAlt: 'Stacked folds of ivory cotton, linen, chambray, and indigo textiles',
+    gradient:
+      'radial-gradient(circle at 52% 46%, #235BB7 0%, #143D82 48%, #091F4A 100%)',
+    glowColor: 'rgba(57, 169, 232, 0.22)',
+    accentHex: '#7DD3FC',
+  },
+  {
+    id: 'silk',
+    name: 'Silk',
+    backdropWord: 'SILK',
+    category: 'Luxury Natural Fibers',
+    headlineTag: 'Pure Mulberry & Tussar Heritage',
+    description:
+      'Lustrous Indian mulberry and golden tussar silks woven with signature fluid drape and fine sheen for bespoke fashion ateliers and luxury home furnishings.',
+    highlights: ['Pure Mulberry Grade', 'Handloom & Mill', 'Silk Mark Certified'],
+    heroImg: '/images/products/hero-silk.png',
+    heroAlt: 'Flowing champagne-gold mulberry silk fabric with wooden thread spool',
+    gradient:
+      'radial-gradient(circle at 52% 46%, #8F1D2C 0%, #5B111C 48%, #2E060C 100%)',
+    glowColor: 'rgba(233, 185, 67, 0.2)',
+    accentHex: '#FDE68A',
+  },
+  {
+    id: 'spices',
+    name: 'Spices',
+    backdropWord: 'SPICES',
+    category: 'Aromatic Botanicals',
+    headlineTag: 'Single-Origin Whole & Ground',
+    description:
+      'High-curcumin Lakadong & Salem turmeric, crimson Kashmiri chilies, bold green cardamom, and whole peppercorns tested for purity, aroma, and essential oil potency.',
+    highlights: ['Spices Board QC', 'High Volatile Oil', 'Lab-Tested Pure'],
+    heroImg: '/images/products/hero-spices.png',
+    heroAlt: 'Wooden mortar with turmeric, Kashmiri chili, cardamom, and peppercorns',
+    gradient:
+      'radial-gradient(circle at 52% 46%, #C24A16 0%, #8A2909 48%, #4A1203 100%)',
+    glowColor: 'rgba(251, 191, 36, 0.2)',
+    accentHex: '#FBBF24',
+  },
+];
+
+export default function ProductsSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const stageRef = useRef(null);
+  const stageInnerRef = useRef(null);
+  const hasSwitchedRef = useRef(false);
+
+  const activeProduct = PRODUCTS_DATA[activeIndex];
+  const prevIndex = (activeIndex - 1 + PRODUCTS_DATA.length) % PRODUCTS_DATA.length;
+  const nextIndex = (activeIndex + 1) % PRODUCTS_DATA.length;
+
+  const selectProduct = useCallback((nextIdx) => {
+    setActiveIndex((curr) => {
+      if (curr === nextIdx) return curr;
+      hasSwitchedRef.current = true;
+      return nextIdx;
+    });
+  }, []);
+
+  // Subtle compositor entrance whenever user switches product
+  useEffect(() => {
+    const container = stageInnerRef.current;
+    if (!container || !hasSwitchedRef.current) return undefined;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReducedMotion) return undefined;
+
+    const wordEl = container.querySelector('.stage-backdrop-word');
+    const heroEl = container.querySelector('.stage-hero-visual');
+    const highlightsEl = container.querySelector('.stage-highlights-block');
+    const copyEl = container.querySelector('.stage-copy-block');
+
+    const ctx = gsap.context(() => {
+      if (highlightsEl) {
+        gsap.fromTo(
+          highlightsEl,
+          { x: -16, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.45, ease: 'power2.out', clearProps: 'transform' }
+        );
+      }
+      if (wordEl) {
+        gsap.fromTo(
+          wordEl,
+          { scale: 0.94, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform' }
+        );
+      }
+      if (heroEl) {
+        gsap.fromTo(
+          heroEl,
+          { y: 22, scale: 0.93, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.46,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          }
+        );
+      }
+      if (copyEl) {
+        gsap.fromTo(
+          copyEl,
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.34, ease: 'power2.out', clearProps: 'transform' }
+        );
+      }
+    }, container);
+
+    return () => ctx.revert();
+  }, [activeIndex]);
+
+  const handleStageKeyDown = (event) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      selectProduct(nextIndex);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      selectProduct(prevIndex);
+    }
+  };
+
+  return (
+    <section
+      id="products"
+      aria-labelledby="products-stage-heading"
+      className="relative w-full"
+    >
+      {/* Part A: Interactive Full-Viewport Product Spotlight */}
+      <div
+        id="products-stage"
+        ref={stageRef}
+        tabIndex={0}
+        onKeyDown={handleStageKeyDown}
+        aria-roledescription="Product showcase carousel"
+        aria-label="Featured Indian export products"
+        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0D131D] text-white outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60"
+      >
+        {/* Crossfading Per-Product Studio Radial Backdrops (Compositor Opacity Only) */}
+        {PRODUCTS_DATA.map((prod, idx) => (
+          <div
+            key={prod.id}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out"
+            style={{
+              background: prod.gradient,
+              opacity: idx === activeIndex ? 1 : 0,
+            }}
+          />
+        ))}
+
+        {/* Soft Center Radial Studio Halo */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+          style={{
+            background: `radial-gradient(circle at 50% 48%, ${activeProduct.glowColor} 0%, transparent 62%)`,
+          }}
+        />
+
+        {/* Stage Content Wrapper */}
+        <div
+          ref={stageInnerRef}
+          className="relative z-10 mx-auto flex w-full max-w-[92rem] flex-1 flex-col justify-between px-6 pb-6 pt-20 sm:px-10 sm:pt-24 lg:px-[4rem] lg:pb-7 xl:px-[4.75rem] xl:pb-8 xl:pt-24"
+        >
+          {/* Left Highlights | Center Product Cutout | Right Bold Product Name */}
+          <div className="my-auto grid flex-1 grid-cols-1 items-center justify-items-center gap-5 py-4 md:h-[310px] md:flex-none md:grid-cols-[1fr_auto_1fr] md:gap-6 lg:h-[345px] lg:gap-8 xl:h-[385px] xl:gap-10">
+            <ul
+              aria-label={`${activeProduct.name} key highlights`}
+              className="stage-highlights-block order-3 justify-self-center space-y-2.5 md:order-1 md:justify-self-center md:space-y-3 md:px-3 lg:pl-4"
+            >
+              {activeProduct.highlights.map((spec) => (
+                <li
+                  key={spec}
+                  className="flex items-center gap-2.5 font-['Poppins',sans-serif] text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white/95 sm:gap-3 sm:text-[0.78rem] lg:whitespace-nowrap lg:text-[0.8rem]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-[1px] w-4 shrink-0 bg-white/30 sm:w-5"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="h-1 w-1 shrink-0 rounded-full bg-white/90"
+                  />
+                  <span>{spec}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="stage-hero-visual pointer-events-none relative order-1 flex h-[215px] w-[260px] items-center justify-center sm:h-[250px] sm:w-[300px] md:order-2 lg:h-[305px] lg:w-[340px] xl:h-[350px] xl:w-[380px]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-6 rounded-full opacity-80 blur-2xl"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 68%)',
+                }}
+              />
+              <img
+                key={activeProduct.id}
+                src={activeProduct.heroImg}
+                alt={activeProduct.heroAlt}
+                className="relative z-10 h-full w-full select-none object-contain drop-shadow-[0_28px_40px_rgba(0,0,0,0.52)]"
+              />
+            </div>
+
+            <div className="order-2 flex w-full justify-center md:order-3 md:justify-center md:px-3">
+              <h2
+                id="products-stage-heading"
+                className="stage-backdrop-word pointer-events-none select-none whitespace-pre-line text-center font-['Bebas_Neue',sans-serif] uppercase leading-[0.88] tracking-[0.04em] text-white/95 md:text-left"
+                style={{
+                  fontSize:
+                    activeProduct.id === 'produce'
+                      ? 'clamp(2.8rem, 4.9vw, 5.5rem)'
+                      : 'clamp(3.8rem, 7.1vw, 8rem)',
+                  textShadow: '0 24px 60px rgba(0, 0, 0, 0.25)',
+                }}
+              >
+                {activeProduct.backdropWord}
+              </h2>
+            </div>
+          </div>
+
+          {/* Bottom Split: Left Export Details & CTA | Right Product Switcher */}
+          <div className="flex flex-col justify-between gap-6 lg:min-h-[12.25rem] lg:flex-row lg:items-end lg:gap-8 xl:min-h-[13rem]">
+            {/* Left Copy Block */}
+            <div className="stage-copy-block w-full max-w-[30rem]">
+              <p
+                className="truncate font-['Poppins',sans-serif] text-[0.75rem] font-medium uppercase tracking-[0.16em] opacity-85"
+                style={{ color: activeProduct.accentHex }}
+              >
+                {activeProduct.category} &bull; {activeProduct.headlineTag}
+              </p>
+
+              <p className="mt-2.5 text-[0.9rem] leading-[1.6] text-white/85 sm:text-[0.95rem] md:min-h-[4.65rem]">
+                {activeProduct.description}
+              </p>
+
+              <div className="mt-4">
+                <a
+                  href={`mailto:info@setuvane.com?subject=${encodeURIComponent(
+                    `Export Inquiry: ${activeProduct.name}`
+                  )}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#F4F3EE] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.09em] text-[#111827] shadow-lg transition-all duration-150 hover:scale-[1.03] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 sm:text-[0.8125rem]"
+                >
+                  <span>Request Quote</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Product Counter + Navigation + Numbered Tile Strip */}
+            <div className="flex w-full shrink-0 flex-col items-start gap-3.5 lg:w-auto lg:mr-8 xl:mr-12">
+              {/* Row 1: Counter [01 / 06] + Subtle Circular Arrows */}
+              <div className="flex items-center gap-4">
+                <div className="flex items-baseline font-sans leading-none tabular-nums">
+                  <span className="inline-block min-w-[2.15ch] text-[1.75rem] font-bold tracking-[-0.02em] text-white sm:text-[2rem]">
+                    0{activeIndex + 1}
+                  </span>
+                  <span className="ml-1.5 text-xs font-medium tracking-wider text-white/45 sm:text-sm">
+                    / 0{PRODUCTS_DATA.length}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => selectProduct(prevIndex)}
+                    aria-label={`Previous product (${PRODUCTS_DATA[prevIndex].name})`}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/5 text-white/90 backdrop-blur-sm transition-all duration-150 hover:border-white/60 hover:bg-white hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => selectProduct(nextIndex)}
+                    aria-label={`Next product (${PRODUCTS_DATA[nextIndex].name})`}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/5 text-white/90 backdrop-blur-sm transition-all duration-150 hover:border-white/60 hover:bg-white hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Row 2: Numbered Product Square Thumbnails + Labels Underneath */}
+              <div
+                role="tablist"
+                aria-label="Select export product"
+                className="grid w-full grid-cols-3 gap-3 sm:flex sm:w-auto sm:items-start sm:gap-2.5 lg:gap-3"
+              >
+                {PRODUCTS_DATA.map((prod, idx) => {
+                  const isActive = idx === activeIndex;
+                  const shortLabel = prod.id === 'produce' ? 'Fruits & Veg' : prod.name;
+                  return (
+                    <button
+                      key={prod.id}
+                      role="tab"
+                      type="button"
+                      aria-selected={isActive}
+                      onClick={() => selectProduct(idx)}
+                      className="group flex flex-col items-start text-left focus-visible:outline-none"
+                    >
+                      <span
+                        className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[12px] p-1.5 transition-all duration-200 sm:h-[58px] sm:w-[58px] xl:h-[64px] xl:w-[64px] ${
+                          isActive
+                            ? 'ring-[1.5px] ring-[#F4F3EE] ring-offset-2 ring-offset-black/20 shadow-lg'
+                            : 'border border-white/15 opacity-80 group-hover:border-white/45 group-hover:opacity-100'
+                        } group-focus-visible:ring-2 group-focus-visible:ring-white`}
+                        style={{ background: prod.gradient }}
+                      >
+                        <img
+                          src={prod.heroImg}
+                          alt=""
+                          fetchPriority={isActive ? undefined : 'low'}
+                          className="h-full w-full object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:scale-105"
+                        />
+
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-black/65 to-transparent"
+                        />
+
+                        <span className="pointer-events-none absolute bottom-1 left-1.5 font-mono text-[10px] font-medium leading-none tracking-wider text-white/90">
+                          0{idx + 1}
+                        </span>
+                      </span>
+
+                      <span
+                        className={`mt-1.5 w-full truncate text-[11px] font-medium leading-tight tracking-[0.01em] transition-colors duration-150 ${
+                          isActive
+                            ? 'text-white'
+                            : 'text-white/55 group-hover:text-white/85'
+                        }`}
+                      >
+                        {shortLabel}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
