@@ -11,6 +11,7 @@ import {
 import MaritimePreloader from './components/MaritimePreloader';
 import AboutSection from './components/AboutSection';
 import ProductsSection from './components/ProductsSection';
+import CertificatesSection from './components/CertificatesSection';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#top' },
@@ -288,14 +289,20 @@ export default function App() {
     const updateScrollState = () => {
       const aboutEl = document.getElementById('about');
       const productsEl = document.getElementById('products');
+      const certificatesEl = document.getElementById('certificates');
 
       const aboutTop = aboutEl ? aboutEl.getBoundingClientRect().top : Infinity;
       const productsTop = productsEl
         ? productsEl.getBoundingClientRect().top
         : Infinity;
+      const certificatesTop = certificatesEl
+        ? certificatesEl.getBoundingClientRect().top
+        : Infinity;
       const vhMid = window.innerHeight * 0.45;
 
-      if (productsTop <= vhMid) {
+      if (certificatesTop <= vhMid) {
+        setActiveNav('Certificates');
+      } else if (productsTop <= vhMid) {
         setActiveNav('Products');
       } else if (aboutTop <= vhMid) {
         setActiveNav('About Us');
@@ -303,7 +310,7 @@ export default function App() {
         setActiveNav('Home');
       }
 
-      setIsOverBlue(aboutTop <= 56);
+      setIsOverBlue(aboutTop <= 56 && certificatesTop > 56);
     };
 
     updateScrollState();
@@ -681,6 +688,9 @@ export default function App() {
 
       {/* Products Section: Interactive Showcase + 6-Card Catalog Grid */}
       <ProductsSection />
+
+      {/* Certificates & Compliance Section */}
+      <CertificatesSection />
 
       {/* Persistent Floating Contact Buttons Across All Pages */}
       <div

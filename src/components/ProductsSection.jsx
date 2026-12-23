@@ -377,7 +377,7 @@ export default function ProductsSection() {
                         <img
                           src={prod.heroImg}
                           alt=""
-                          fetchPriority={isActive ? undefined : 'low'}
+                          {...(isActive ? {} : { fetchpriority: 'low' })}
                           className="h-full w-full object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:scale-105"
                         />
 
