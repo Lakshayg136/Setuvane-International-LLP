@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { CustomEase } from 'gsap/CustomEase';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,12 +13,16 @@ import MaritimePreloader from './components/MaritimePreloader';
 import AboutSection from './components/AboutSection';
 import ProductsSection from './components/ProductsSection';
 import CertificatesSection from './components/CertificatesSection';
+import WhatWeDoSection from './components/WhatWeDoSection';
+
+gsap.registerPlugin(CustomEase);
 
 const NAV_LINKS = [
   { label: 'Home', href: '#top' },
   { label: 'About Us', href: '#about' },
   { label: 'Products', href: '#products' },
   { label: 'Certificates', href: '#certificates' },
+  { label: 'Services', href: '#what-we-do' },
 ];
 
 function GlobalTradeIcon() {
@@ -211,7 +216,11 @@ export default function App() {
     const navEl = navRef.current;
     const targetEl = navItemRefs.current[targetNavRef.current];
     const indicator = navIndicatorRef.current;
-    if (!navEl || !targetEl || !indicator) return;
+    if (!navEl || !indicator) return;
+    if (!targetEl) {
+      gsap.to(indicator, { opacity: 0, duration: 0.2, overwrite: 'auto' });
+      return;
+    }
 
     const navRect = navEl.getBoundingClientRect();
     const targetRect = targetEl.getBoundingClientRect();
@@ -267,6 +276,9 @@ export default function App() {
 
   const handleNavClick = useCallback((event, link, closeMobile = false) => {
     setActiveNav(link.label);
+    if (event.detail > 0 && event.currentTarget instanceof HTMLElement) {
+      event.currentTarget.blur();
+    }
     if (closeMobile) {
       setMobileMenuOpen(false);
     }
@@ -290,6 +302,7 @@ export default function App() {
       const aboutEl = document.getElementById('about');
       const productsEl = document.getElementById('products');
       const certificatesEl = document.getElementById('certificates');
+      const whatWeDoEl = document.getElementById('what-we-do');
 
       const aboutTop = aboutEl ? aboutEl.getBoundingClientRect().top : Infinity;
       const productsTop = productsEl
@@ -298,9 +311,14 @@ export default function App() {
       const certificatesTop = certificatesEl
         ? certificatesEl.getBoundingClientRect().top
         : Infinity;
+      const whatWeDoTop = whatWeDoEl
+        ? whatWeDoEl.getBoundingClientRect().top
+        : Infinity;
       const vhMid = window.innerHeight * 0.45;
 
-      if (certificatesTop <= vhMid) {
+      if (whatWeDoTop <= vhMid) {
+        setActiveNav('Services');
+      } else if (certificatesTop <= vhMid) {
         setActiveNav('Certificates');
       } else if (productsTop <= vhMid) {
         setActiveNav('Products');
@@ -327,22 +345,109 @@ export default function App() {
 
     const ctx = gsap.context(() => {
       if (prefersReducedMotion) {
-        gsap.set('.hero-stagger', { y: 0, opacity: 1 });
+        gsap.set('.hero-stagger, .hero-mask-reveal', {
+          y: 0,
+          opacity: 1,
+          clipPath: 'inset(0% 0% 0% 0%)',
+        });
+        gsap.set('.hero-rule-draw', { scaleX: 1, opacity: 1 });
         return;
       }
 
-      gsap.fromTo(
-        '.hero-stagger',
-        { y: 20, opacity: 0 },
+      const heroEase = CustomEase.create('hero-editorial', '0.16, 1, 0.28, 1');
+      const tl = gsap.timeline();
+
+      tl.fromTo(
+        '.hero-ship-enter',
+        { scale: 1.09, x: 24, opacity: 0.45 },
         {
-          y: 0,
+          scale: 1,
+          x: 0,
           opacity: 1,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: 'power3.out',
+          duration: 1.25,
+          ease: heroEase,
           clearProps: 'transform',
-        }
-      );
+        },
+        0
+      )
+        .fromTo(
+          '.hero-stagger',
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.68,
+            stagger: 0.08,
+            ease: heroEase,
+            clearProps: 'transform',
+          },
+          0
+        )
+        .fromTo(
+          '.hero-mask-reveal',
+          { clipPath: 'inset(0% 0% 100% 0%)', y: 16, opacity: 0 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            y: 0,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.09,
+            ease: heroEase,
+            clearProps: 'clipPath,transform',
+          },
+          0.08
+        )
+        .fromTo(
+          '.hero-rule-line',
+          { scaleX: 0, opacity: 0, transformOrigin: 'left center' },
+          {
+            scaleX: 1,
+            opacity: 1,
+            duration: 0.62,
+            ease: heroEase,
+            clearProps: 'transform',
+          },
+          0.22
+        )
+        .fromTo(
+          '.hero-arrow-enter',
+          { x: -14, y: 14, scale: 0.45, opacity: 0 },
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.6,
+            ease: 'back.out(1.6)',
+            clearProps: 'transform',
+          },
+          0.3
+        )
+        .fromTo(
+          '.hero-rule-draw',
+          { scaleX: 0, opacity: 0, transformOrigin: 'left center' },
+          {
+            scaleX: 1,
+            opacity: 1,
+            duration: 0.65,
+            ease: heroEase,
+            clearProps: 'transform',
+          },
+          0.28
+        )
+        .fromTo(
+          '.hero-pillar-item',
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.56,
+            stagger: 0.08,
+            ease: heroEase,
+            clearProps: 'transform',
+          },
+          0.36
+        );
     }, heroRef);
 
     return () => ctx.revert();
@@ -361,7 +466,7 @@ export default function App() {
             onClick={(e) =>
               handleNavClick(e, { label: 'Home', href: '#top' })
             }
-            className="hero-stagger flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2415E8] focus-visible:ring-offset-2"
+            className="hero-stagger flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D2B63] focus-visible:ring-offset-2"
           >
             <span className="relative block h-10 w-10 shrink-0 sm:h-11 sm:w-11">
               <img
@@ -419,7 +524,7 @@ export default function App() {
                   onFocus={() => setHoveredNav(link.label)}
                   onBlur={() => setHoveredNav(null)}
                   onClick={(e) => handleNavClick(e, link)}
-                  className={`whitespace-nowrap rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 lg:px-5 ${isHighlighted
+                  className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[0.9rem] font-medium transition-colors duration-200 focus:outline-none focus-visible:outline-none lg:px-4 lg:text-[0.95rem] xl:px-5 ${isHighlighted
                     ? 'text-[#991B2B]'
                     : 'text-[#171717] hover:text-[#991B2B]'
                     }`}
@@ -510,7 +615,7 @@ export default function App() {
         {/* Background Ship Image (Original User File, Compactly Sized on Right) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 top-0 -z-20 overflow-hidden md:left-[14%] md:top-[3%]"
+          className="hero-ship-enter pointer-events-none absolute inset-x-0 bottom-0 top-0 -z-20 overflow-hidden md:left-[14%] md:top-[3%]"
           style={{
             WebkitMaskImage:
               'linear-gradient(to bottom, transparent 0%, black 20%, black 85%, rgba(0,0,0,0.4) 95%, transparent 100%)',
@@ -576,7 +681,7 @@ export default function App() {
           <div className="max-w-3xl">
             {/* Eyebrow: VALUE THAT TRAVELS • TRUST THAT LASTS ——— */}
             <div
-              className={`hero-stagger flex flex-wrap items-center gap-3 sm:gap-5 ${introComplete ? '' : 'opacity-0'
+              className={`hero-mask-reveal flex flex-wrap items-center gap-3 sm:gap-5 ${introComplete ? '' : 'opacity-0'
                 }`}
             >
               <span className="flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#171717] sm:gap-3.5 sm:text-[0.875rem]">
@@ -586,20 +691,21 @@ export default function App() {
               </span>
               <span
                 aria-hidden="true"
-                className="hidden h-[1.5px] w-24 bg-[#171717] sm:inline-block lg:w-28"
+                className="hero-rule-line hidden h-[1.5px] w-24 bg-[#171717] sm:inline-block lg:w-28"
               />
             </div>
 
             {/* Dominant SETUVANE + INTERNATIONAL ↗ */}
             <div
-              className={`hero-stagger mt-4 sm:mt-5 ${introComplete ? '' : 'opacity-0'
+              className={`hero-mask-reveal mt-4 sm:mt-5 ${introComplete ? '' : 'opacity-0'
                 }`}
             >
               <h1
-                className="font-display font-bold uppercase leading-[0.85] tracking-[0.02em] text-[#2415E8]"
+                className="font-display font-bold uppercase leading-[0.85] tracking-[0.02em] text-[#0D2B63]"
                 style={{
                   fontSize: 'clamp(5.25rem, 3.2rem + 6.5vw, 8.75rem)',
-                  textShadow: '4px 6px 10px rgba(0, 0, 0, 0.28)',
+                  textShadow:
+                    '5px 8px 16px rgba(11, 25, 44, 0.42), 2px 3px 6px rgba(11, 25, 44, 0.28)',
                 }}
               >
                 SETUVANE
@@ -614,7 +720,7 @@ export default function App() {
                   INTERNATIONAL LLP
                 </span>
                 <ArrowUpRight
-                  className="h-9 w-9 shrink-0 text-[#39A9E8] sm:h-11 sm:w-11 lg:h-[52px] lg:w-[52px]"
+                  className="hero-arrow-enter h-9 w-9 shrink-0 text-[#39A9E8] sm:h-11 sm:w-11 lg:h-[52px] lg:w-[52px]"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
@@ -624,13 +730,13 @@ export default function App() {
             {/* Burgundy Accent Rule */}
             <div
               aria-hidden="true"
-              className={`hero-stagger mt-2.5 mb-4 h-[4px] w-32 bg-[#991B2B] ${introComplete ? '' : 'opacity-0'
+              className={`hero-rule-draw mt-2.5 mb-4 h-[4px] w-32 bg-[#991B2B] ${introComplete ? '' : 'opacity-0'
                 }`}
             />
 
             {/* Subheadline */}
             <p
-              className={`hero-stagger text-pretty max-w-xl text-lg font-normal leading-[1.35] text-[#171717] sm:text-[1.5rem] lg:text-[1.65rem] ${introComplete ? '' : 'opacity-0'
+              className={`hero-mask-reveal text-pretty max-w-xl text-lg font-normal leading-[1.35] text-[#171717] sm:text-[1.5rem] lg:text-[1.65rem] ${introComplete ? '' : 'opacity-0'
                 }`}
             >
               Connecting Quality Indian Products
@@ -668,7 +774,7 @@ export default function App() {
             {HERO_PILLARS.map(({ Icon, line1, line2 }, index) => (
               <div
                 key={line1}
-                className={`flex items-center gap-2.5 px-2 py-1.5 sm:gap-2.5 lg:py-0 ${index === 0 ? 'lg:pl-0 lg:pr-5' : 'lg:px-5'
+                className={`hero-pillar-item flex items-center gap-2.5 px-2 py-1.5 sm:gap-2.5 lg:py-0 ${index === 0 ? 'lg:pl-0 lg:pr-5' : 'lg:px-5'
                   } ${index === HERO_PILLARS.length - 1 ? 'lg:pr-0' : ''}`}
               >
                 <Icon />
@@ -691,6 +797,9 @@ export default function App() {
 
       {/* Certificates & Compliance Section */}
       <CertificatesSection />
+
+      {/* What We Do: 4 Core Strategic Pillars */}
+      <WhatWeDoSection />
 
       {/* Persistent Floating Contact Buttons Across All Pages */}
       <div

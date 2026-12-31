@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CustomEase } from 'gsap/CustomEase';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger, CustomEase);
 
 const CERTIFICATE_LOGOS = [
   {
@@ -98,12 +102,11 @@ export default function CertificatesSection() {
   const isPausedRef = useRef(false);
   const oneSetWidthRef = useRef(0);
   const activeDotRef = useRef(0);
-  const animatedRef = useRef(false);
   const uid = useId().replace(/:/g, '');
   const topHexClipId = `cert-hex-top-${uid}`;
   const botHexClipId = `cert-hex-bot-${uid}`;
 
-  // Entrance reveal animations
+  // Scroll-triggered architectural entrance choreography (re-triggers cleanly on scroll)
   useEffect(() => {
     const sectionEl = sectionRef.current;
     if (!sectionEl) return undefined;
@@ -117,56 +120,147 @@ export default function CertificatesSection() {
         opacity: 1,
         x: 0,
         y: 0,
+        scale: 1,
+        clipPath: 'inset(0% 0% 0% 0%)',
+      });
+      gsap.set(sectionEl.querySelectorAll('.cert-rule-reveal'), {
+        scaleY: 1,
+        opacity: 1,
       });
       return undefined;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting || animatedRef.current) return;
-        animatedRef.current = true;
-        observer.disconnect();
+    const certEase = CustomEase.create('cert-editorial', '0.16, 1, 0.28, 1');
 
-        const ctx = gsap.context(() => {
-          gsap.fromTo(
-            '.cert-banner-reveal',
-            { x: -36, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'transform' }
-          );
-          gsap.fromTo(
-            '.cert-card-reveal',
-            { y: 20, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.55,
-              stagger: 0.08,
-              delay: 0.12,
-              ease: 'power3.out',
-              clearProps: 'transform',
-            }
-          );
-          gsap.fromTo(
-            '.cert-hex-reveal',
-            { x: 32, opacity: 0 },
-            {
-              x: 0,
-              opacity: 1,
-              duration: 0.75,
-              delay: 0.15,
-              ease: 'power3.out',
-              clearProps: 'transform',
-            }
-          );
-        }, sectionEl);
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionEl,
+          start: 'top 76%',
+          end: 'bottom 20%',
+          toggleActions: 'restart reverse restart reverse',
+        },
+      });
 
-        return () => ctx.revert();
-      },
-      { threshold: 0.14 }
-    );
+      tl.fromTo(
+        '.cert-bg-reveal',
+        { scale: 1.08, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 0.42,
+          duration: 1.1,
+          ease: certEase,
+          clearProps: 'transform',
+        },
+        0
+      )
+        .fromTo(
+          '.cert-banner-sweep',
+          { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            opacity: 1,
+            duration: 0.72,
+            ease: certEase,
+            clearProps: 'clipPath',
+          },
+          0.02
+        )
+        .fromTo(
+          '.cert-banner-stripe',
+          { x: -44, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: certEase,
+            clearProps: 'transform',
+          },
+          0.14
+        )
+        .fromTo(
+          '.cert-banner-line',
+          { clipPath: 'inset(100% 0% 0% 0%)', y: 18, opacity: 0 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: certEase,
+            clearProps: 'clipPath,transform',
+          },
+          0.18
+        )
+        .fromTo(
+          '.cert-hex-bot',
+          { x: 48, scale: 0.9, opacity: 0, transformOrigin: 'center center' },
+          {
+            x: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.85,
+            ease: certEase,
+            clearProps: 'transform',
+          },
+          0.12
+        )
+        .fromTo(
+          '.cert-hex-top',
+          { x: 38, y: -16, scale: 0.88, opacity: 0, transformOrigin: 'center center' },
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.85,
+            ease: certEase,
+            clearProps: 'transform',
+          },
+          0.26
+        )
+        .fromTo(
+          '.cert-logo-wave',
+          { y: 24, scale: 0.9, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.52,
+            stagger: 0.045,
+            ease: certEase,
+            clearProps: 'transform',
+          },
+          0.22
+        )
+        .fromTo(
+          '.cert-card-reveal',
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.64,
+            stagger: 0.1,
+            ease: certEase,
+            clearProps: 'transform',
+          },
+          0.28
+        )
+        .fromTo(
+          '.cert-rule-reveal',
+          { scaleY: 0, opacity: 0, transformOrigin: 'top center' },
+          {
+            scaleY: 1,
+            opacity: 1,
+            duration: 0.55,
+            ease: certEase,
+            clearProps: 'transform',
+          },
+          0.46
+        );
+    }, sectionEl);
 
-    observer.observe(sectionEl);
-    return () => observer.disconnect();
+    return () => ctx.revert();
   }, []);
 
   // Measure group width + run smooth continuous marquee with arrow/dot step blending
@@ -265,7 +359,7 @@ export default function CertificatesSection() {
           src="/images/cert-ship-bg.jpg"
           alt=""
           loading="lazy"
-          className="h-full w-full select-none object-cover object-center opacity-[0.42]"
+          className="cert-bg-reveal h-full w-full select-none object-cover object-center opacity-[0.42]"
         />
         <div
           className="absolute inset-0"
@@ -308,35 +402,39 @@ export default function CertificatesSection() {
           />
 
           {/* Lower-Right Larger Rounded Hexagon (Automated Warehouse) */}
-          <path
-            d="M 309.0,259.0 Q 335.0,244.0 361.0,259.0 L 532.5,358.0 Q 558.4,373.0 558.4,403.0 L 558.4,601.0 Q 558.4,631.0 532.5,646.0 L 361.0,745.0 Q 335.0,760.0 309.0,745.0 L 137.5,646.0 Q 111.6,631.0 111.6,601.0 L 111.6,403.0 Q 111.6,373.0 137.5,358.0 Z"
-            fill="#041348"
-          />
-          <g clipPath={`url(#${botHexClipId})`}>
-            <image
-              href="/images/cert-hex-warehouse.jpg"
-              x="110"
-              y="257"
-              width="440"
-              height="490"
-              preserveAspectRatio="xMidYMid slice"
+          <g className="cert-hex-bot">
+            <path
+              d="M 309.0,259.0 Q 335.0,244.0 361.0,259.0 L 532.5,358.0 Q 558.4,373.0 558.4,403.0 L 558.4,601.0 Q 558.4,631.0 532.5,646.0 L 361.0,745.0 Q 335.0,760.0 309.0,745.0 L 137.5,646.0 Q 111.6,631.0 111.6,601.0 L 111.6,403.0 Q 111.6,373.0 137.5,358.0 Z"
+              fill="#041348"
             />
+            <g clipPath={`url(#${botHexClipId})`}>
+              <image
+                href="/images/cert-hex-warehouse.jpg"
+                x="110"
+                y="257"
+                width="440"
+                height="490"
+                preserveAspectRatio="xMidYMid slice"
+              />
+            </g>
           </g>
 
           {/* Top-Right Smaller Rounded Hexagon (Inspectors - In Front) */}
-          <path
-            d="M 341.2,86.0 Q 362.0,74.0 382.8,86.0 L 467.7,135.0 Q 488.4,147.0 488.4,171.0 L 488.4,269.0 Q 488.4,293.0 467.7,305.0 L 382.8,354.0 Q 362.0,366.0 341.2,354.0 L 256.3,305.0 Q 235.6,293.0 235.6,269.0 L 235.6,171.0 Q 235.6,147.0 256.3,135.0 Z"
-            fill="#041348"
-          />
-          <g clipPath={`url(#${topHexClipId})`}>
-            <image
-              href="/images/cert-hex-inspectors.jpg"
-              x="198"
-              y="86"
-              width="295"
-              height="270"
-              preserveAspectRatio="xMidYMid slice"
+          <g className="cert-hex-top">
+            <path
+              d="M 341.2,86.0 Q 362.0,74.0 382.8,86.0 L 467.7,135.0 Q 488.4,147.0 488.4,171.0 L 488.4,269.0 Q 488.4,293.0 467.7,305.0 L 382.8,354.0 Q 362.0,366.0 341.2,354.0 L 256.3,305.0 Q 235.6,293.0 235.6,269.0 L 235.6,171.0 Q 235.6,147.0 256.3,135.0 Z"
+              fill="#041348"
             />
+            <g clipPath={`url(#${topHexClipId})`}>
+              <image
+                href="/images/cert-hex-inspectors.jpg"
+                x="198"
+                y="86"
+                width="295"
+                height="270"
+                preserveAspectRatio="xMidYMid slice"
+              />
+            </g>
           </g>
         </svg>
       </div>
@@ -344,19 +442,20 @@ export default function CertificatesSection() {
       {/* Main Content Stage */}
       <div className="relative z-10 flex w-full flex-col justify-center pb-6 pt-[104px] lg:pb-4 lg:pt-[120px]">
         {/* Full-Left-Bleed Royal Cobalt Slanted Banner + Slanted White Accent Bar */}
-        <div className="cert-banner-reveal cert-reveal relative w-full">
+        <div className="relative w-full">
+          <div aria-hidden="true" className="cert-banner-sweep pointer-events-none absolute inset-0">
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 w-[94%] sm:w-[84%] lg:w-[68%] xl:w-[64.5%]"
+              style={{
+                background:
+                  'linear-gradient(90deg, #0057EB 0%, #0564FA 72%, #0C6CFF 100%)',
+                clipPath: 'polygon(0 0, 86.5% 0, 78% 100%, 0 100%)',
+              }}
+            />
+          </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-[94%] sm:w-[84%] lg:w-[68%] xl:w-[64.5%]"
-            style={{
-              background:
-                'linear-gradient(90deg, #0057EB 0%, #0564FA 72%, #0C6CFF 100%)',
-              clipPath: 'polygon(0 0, 86.5% 0, 78% 100%, 0 100%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 hidden w-[84%] sm:block lg:w-[68%] xl:w-[64.5%]"
+            className="cert-banner-stripe pointer-events-none absolute inset-y-0 left-0 hidden w-[84%] sm:block lg:w-[68%] xl:w-[64.5%]"
             style={{
               background: '#FFFFFF',
               clipPath: 'polygon(86.5% 0, 97.5% 0, 89% 100%, 78% 100%)',
@@ -371,8 +470,8 @@ export default function CertificatesSection() {
                 fontSize: 'clamp(2.15rem, 1.35rem + 2.45vw, 3.45rem)',
               }}
             >
-              Built on Trust
-              <span className="block">
+              <span className="cert-banner-line block">Built on Trust</span>
+              <span className="cert-banner-line block">
                 Backed by{' '}
                 <span className="text-[#FFC114]">Credentials</span>
               </span>
@@ -397,7 +496,9 @@ export default function CertificatesSection() {
               className="flex items-center gap-4 pr-4 sm:gap-5 sm:pr-5 lg:gap-6 lg:pr-6"
             >
               {CERTIFICATE_LOGOS.map((logo) => (
-                <CertificateLogoCard key={logo.id} logo={logo} />
+                <div key={logo.id} className="cert-logo-wave shrink-0">
+                  <CertificateLogoCard logo={logo} />
+                </div>
               ))}
             </div>
             <div
@@ -461,7 +562,7 @@ export default function CertificatesSection() {
           <div className="cert-card-reveal cert-reveal mt-5 flex max-w-[840px] items-stretch gap-4 sm:gap-5 lg:mt-7 xl:max-w-[900px]">
             <div
               aria-hidden="true"
-              className="w-[3.5px] shrink-0 rounded-full bg-[#9E2231]"
+              className="cert-rule-reveal w-[3.5px] shrink-0 rounded-full bg-[#9E2231]"
             />
             <p className="font-sans text-[1.05rem] font-normal leading-[1.48] tracking-[-0.01em] text-[#1E293B] sm:text-[1.18rem] xl:text-[1.28rem]">
               At Setuvane International LLP, we uphold the highest standards of

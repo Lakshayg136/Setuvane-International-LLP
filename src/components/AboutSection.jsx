@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CustomEase } from 'gsap/CustomEase';
+
+gsap.registerPlugin(ScrollTrigger, CustomEase);
 
 function DiagonalWhiteBands() {
   return (
@@ -16,9 +20,9 @@ function DiagonalWhiteBands() {
       }}
     >
       {/* 3 descending parallel white stripes: Left > Middle (between containers) > Right */}
-      <polygon fill="#FFFFFF" points="834,230 1074,230 860,900 620,900" />
-      <polygon fill="#FFFFFF" points="1085,305 1285,305 1095,900 895,900" />
-      <polygon fill="#FFFFFF" points="1222,615 1382,615 1290,900 1130,900" />
+      <polygon className="about-stripe-reveal" fill="#FFFFFF" points="834,230 1074,230 860,900 620,900" />
+      <polygon className="about-stripe-reveal" fill="#FFFFFF" points="1085,305 1285,305 1095,900 895,900" />
+      <polygon className="about-stripe-reveal" fill="#FFFFFF" points="1222,615 1382,615 1290,900 1130,900" />
     </svg>
   );
 }
@@ -29,7 +33,7 @@ function WhatsAppBadge() {
       <svg
         aria-hidden="true"
         viewBox="0 0 32 32"
-        className="h-[23px] w-[23px] shrink-0 lg:h-[29px] lg:w-[29px] xl:h-[31px] xl:w-[31px]"
+        className="h-[20px] w-[20px] shrink-0 lg:h-[22px] lg:w-[22px]"
       >
         <defs>
           <linearGradient id="wa-badge-grad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -45,7 +49,7 @@ function WhatsAppBadge() {
           d="M16 5.8c-5.6 0-10.1 4.5-10.1 10.05 0 1.94.56 3.81 1.61 5.44l-1.3 4.78 4.91-1.29a10.05 10.05 0 0 0 4.88 1.23c5.6 0 10.1-4.5 10.1-10.05S21.6 5.8 16 5.8Zm0 18.31c-1.48 0-2.92-.4-4.19-1.15l-.3-.18-2.91.77.77-2.84-.19-.31a8.18 8.18 0 0 1-1.29-4.44c0-4.5 3.69-8.15 8.21-8.15s8.21 3.65 8.21 8.15-3.69 8.15-8.21 8.15Zm4.5-6.13c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.21-.73-.65-1.22-1.46-1.37-1.71-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.47-.41-.41-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.66 4.24 3.74.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.14-1.17-.06-.1-.23-.17-.48-.29Z"
         />
       </svg>
-      <span className="font-['Poppins',sans-serif] text-[14.5px] font-semibold tracking-[-0.02em] text-[#35C659] lg:text-[18.5px] xl:text-[19.5px]">
+      <span className="font-sans text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[14.5px]">
         WhatsApp
       </span>
     </span>
@@ -58,7 +62,7 @@ function InstagramBadge() {
       <svg
         aria-hidden="true"
         viewBox="0 0 32 32"
-        className="h-[23px] w-[23px] shrink-0 lg:h-[29px] lg:w-[29px] xl:h-[31px] xl:w-[31px]"
+        className="h-[20px] w-[20px] shrink-0 lg:h-[22px] lg:w-[22px]"
       >
         <defs>
           <radialGradient id="ig-badge-grad" cx="30%" cy="107%" r="150%">
@@ -90,7 +94,7 @@ function InstagramBadge() {
         />
         <circle cx="21.7" cy="10.3" r="1.4" fill="#FFFFFF" />
       </svg>
-      <span className="font-['Grand_Hotel',cursive] text-[21px] leading-none tracking-[0.01em] text-[#171717] lg:text-[27px] xl:text-[29px]">
+      <span className="font-sans text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[14.5px]">
         Instagram
       </span>
     </span>
@@ -103,7 +107,7 @@ function FacebookBadge() {
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="h-[23px] w-[23px] shrink-0 lg:h-[29px] lg:w-[29px] xl:h-[31px] xl:w-[31px]"
+        className="h-[20px] w-[20px] shrink-0 lg:h-[22px] lg:w-[22px]"
       >
         <circle cx="12" cy="12" r="10.8" fill="#FFFFFF" />
         <path
@@ -111,8 +115,8 @@ function FacebookBadge() {
           d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
         />
       </svg>
-      <span className="font-['Poppins',sans-serif] text-[14.5px] font-bold lowercase tracking-[-0.03em] text-[#0866FF] lg:text-[18.5px] xl:text-[19.5px]">
-        facebook
+      <span className="font-sans text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[14.5px]">
+        Facebook
       </span>
     </span>
   );
@@ -120,35 +124,42 @@ function FacebookBadge() {
 
 function LinkedInBadge() {
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <span className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] font-extrabold tracking-[-0.03em] text-[#0A66C2] lg:text-[19px] xl:text-[20px]">
-        Linked
-      </span>
+    <span className="inline-flex items-center gap-2">
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="h-[22px] w-[22px] shrink-0 lg:h-[28px] lg:w-[28px] xl:h-[30px] xl:w-[30px]"
+        className="h-[20px] w-[20px] shrink-0 lg:h-[22px] lg:w-[22px]"
       >
-        {/* Cutout "in" so gold pill shows through matching reference orientation */}
+        <rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#FFFFFF" />
         <path
           fill="#0A66C2"
           d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
         />
       </svg>
+      <span className="font-sans text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[14.5px]">
+        LinkedIn
+      </span>
     </span>
   );
 }
 
 function XBadge() {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="h-[21px] w-[21px] shrink-0 text-[#111111] lg:h-[26px] lg:w-[26px] xl:h-[28px] xl:w-[28px]"
-      fill="currentColor"
-    >
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
+    <span className="inline-flex items-center gap-2">
+      <span className="inline-flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[5px] bg-[#111827] text-white lg:h-[22px] lg:w-[22px]">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="h-[12px] w-[12px] lg:h-[13px] lg:w-[13px]"
+          fill="currentColor"
+        >
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      </span>
+      <span className="font-sans text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[14.5px]">
+        X
+      </span>
+    </span>
   );
 }
 
@@ -166,7 +177,6 @@ export default function AboutSection() {
   const scrollRigRef = useRef(null);
   const containersRef = useRef(null);
   const jiggleRigRef = useRef(null);
-  const textAnimatedRef = useRef(false);
   const lastJiggleAtRef = useRef(0);
   const jiggleTlRef = useRef(null);
 
@@ -243,7 +253,15 @@ export default function AboutSection() {
     ).matches;
 
     if (prefersReducedMotion) {
-      gsap.set(sectionEl.querySelectorAll('.about-reveal'), {
+      gsap.set(
+        sectionEl.querySelectorAll('.about-head-reveal, .about-copy-reveal'),
+        { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)' }
+      );
+      gsap.set(sectionEl.querySelectorAll('.about-bar-reveal'), {
+        scaleY: 1,
+        opacity: 1,
+      });
+      gsap.set(sectionEl.querySelectorAll('.about-social-reveal'), {
         opacity: 1,
         y: 0,
       });
@@ -251,6 +269,7 @@ export default function AboutSection() {
         opacity: 1,
         x: 0,
         y: 0,
+        scale: 1,
       });
       if (scrollEl) gsap.set(scrollEl, { y: 0 });
       if (rigTarget) gsap.set(rigTarget, { x: 0, y: 0, rotation: 0 });
@@ -307,45 +326,150 @@ export default function AboutSection() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry?.isIntersecting || textAnimatedRef.current) return;
-        textAnimatedRef.current = true;
-        observer.disconnect();
+    const aboutEase = CustomEase.create('about-editorial', '0.16, 1, 0.28, 1');
 
-        gsap.fromTo(
-          sectionEl.querySelectorAll('.about-reveal'),
-          { y: 24, opacity: 0 },
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionEl,
+          start: 'top 76%',
+          end: 'bottom 20%',
+          toggleActions: 'restart reverse restart reverse',
+        },
+      });
+
+      tl.fromTo(
+        '.about-map-reveal',
+        { scale: 1.07, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 1.05,
+          ease: aboutEase,
+          clearProps: 'transform',
+        },
+        0
+      )
+        .fromTo(
+          '.about-stripe-reveal',
+          { yPercent: 24, opacity: 0 },
           {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.78,
+            stagger: 0.11,
+            ease: aboutEase,
+            clearProps: 'transform',
+          },
+          0.08
+        )
+        .fromTo(
+          '.about-head-reveal',
+          { clipPath: 'inset(0% 0% 100% 0%)', y: 18, opacity: 0 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
             y: 0,
             opacity: 1,
-            duration: 0.65,
-            stagger: 0.09,
-            ease: 'power3.out',
+            duration: 0.72,
+            ease: aboutEase,
+            clearProps: 'clipPath,transform',
+          },
+          0.04
+        )
+        .fromTo(
+          '.about-dot-reveal',
+          { scale: 0, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.48,
+            ease: 'back.out(2.4)',
             clearProps: 'transform',
-          }
-        );
-
-        gsap.fromTo(
-          sectionEl.querySelectorAll('.about-plane-reveal'),
-          { x: 32, y: 16, opacity: 0 },
+          },
+          0.32
+        )
+        .fromTo(
+          '.about-rule-reveal',
+          { scaleX: 0, opacity: 0, transformOrigin: 'left center' },
+          {
+            scaleX: 1,
+            opacity: 1,
+            duration: 0.62,
+            ease: aboutEase,
+            clearProps: 'transform',
+          },
+          0.2
+        )
+        .fromTo(
+          '.about-bar-reveal',
+          { scaleY: 0, opacity: 0, transformOrigin: 'top center' },
+          {
+            scaleY: 1,
+            opacity: 1,
+            duration: 0.7,
+            ease: aboutEase,
+            clearProps: 'transform',
+          },
+          0.16
+        )
+        .fromTo(
+          '.about-copy-reveal',
+          { clipPath: 'inset(0% 0% 100% 0%)', y: 14, opacity: 0 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            y: 0,
+            opacity: 1,
+            duration: 0.64,
+            stagger: 0.1,
+            ease: aboutEase,
+            clearProps: 'clipPath,transform',
+          },
+          0.2
+        )
+        .fromTo(
+          '.about-plane-reveal',
+          { x: 90, y: 38, scale: 0.9, opacity: 0 },
           {
             x: 0,
             y: 0,
+            scale: 1,
             opacity: 1,
-            duration: 0.75,
-            ease: 'power3.out',
+            duration: 0.95,
+            ease: aboutEase,
             clearProps: 'transform',
-          }
+          },
+          0.16
+        )
+        .fromTo(
+          '.about-social-reveal',
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.62,
+            ease: aboutEase,
+            clearProps: 'transform',
+          },
+          0.32
+        )
+        .fromTo(
+          '.about-social-item',
+          { y: 12, scale: 0.85, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.065,
+            ease: 'back.out(1.6)',
+            clearProps: 'transform',
+          },
+          0.4
         );
-      },
-      { threshold: 0.14 }
-    );
+    }, sectionEl);
 
-    observer.observe(sectionEl);
     return () => {
-      observer.disconnect();
+      ctx.revert();
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
@@ -396,7 +520,7 @@ export default function AboutSection() {
         src="/images/about-world-map.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+        className="about-map-reveal pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
       />
 
       {/* Three Slanted White Geometric Stripes on Lower-Right */}
@@ -512,7 +636,7 @@ export default function AboutSection() {
         <img
           src="/images/about-plane.png"
           alt=""
-          className="about-plane-reveal h-auto w-full select-none object-contain opacity-0 drop-shadow-[0_14px_20px_rgba(0,0,0,0.34)]"
+          className="about-plane-reveal h-auto w-full select-none object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.34)]"
         />
       </div>
 
@@ -521,7 +645,7 @@ export default function AboutSection() {
         {/* Constrained Left Copy Column Clear of Containers & White Stripes */}
         <div className="pointer-events-auto my-auto w-full max-w-[500px] py-2 lg:my-auto lg:w-[37%] lg:max-w-[26.5rem] lg:py-2 xl:w-[36%] xl:max-w-[28rem]">
           {/* About US Heading with Dot and White Rule */}
-          <div className="about-reveal opacity-0">
+          <div className="about-head-reveal">
             <h2
               id="about-heading"
               className="inline-flex items-baseline font-sans font-extrabold leading-none tracking-[-0.025em] text-white"
@@ -529,27 +653,27 @@ export default function AboutSection() {
                 fontSize: 'clamp(3rem, 2.2rem + 3vw, 4.75rem)',
               }}
             >
-              <span>About US</span>
+              <span>About Us</span>
               <span
                 aria-hidden="true"
-                className="ml-1.5 inline-block h-[0.23em] w-[0.23em] rounded-full bg-white"
+                className="about-dot-reveal ml-1.5 inline-block h-[0.23em] w-[0.23em] rounded-full bg-white"
               />
             </h2>
             <div
               aria-hidden="true"
-              className="mt-2.5 h-[3.5px] w-24 bg-white sm:w-28"
+              className="about-rule-reveal mt-2.5 h-[3.5px] w-24 bg-white sm:w-28"
             />
           </div>
 
           {/* Left Terracotta/Copper Vertical Bar + Three About Paragraphs */}
-          <div className="about-reveal mt-6 flex items-stretch gap-4 opacity-0 sm:mt-8 sm:gap-6">
+          <div className="mt-6 flex items-stretch gap-4 sm:mt-8 sm:gap-6">
             <div
               aria-hidden="true"
-              className="w-[9px] shrink-0 bg-[#A8612D] sm:w-[10px]"
+              className="about-bar-reveal w-[9px] shrink-0 bg-[#A8612D] sm:w-[10px]"
             />
 
             <div className="space-y-3 text-[0.9375rem] leading-[1.48] text-white/95 sm:space-y-5 sm:text-[1.02rem] xl:text-[1.0625rem]">
-              <p>
+              <p className="about-copy-reveal">
                 Setuvane International LLP is an India-based global trading
                 company{' '}
                 <strong className="font-bold text-white">
@@ -557,7 +681,7 @@ export default function AboutSection() {
                 </strong>
               </p>
 
-              <p>
+              <p className="about-copy-reveal">
                 We simplify global sourcing through{' '}
                 <strong className="font-bold text-white">
                   reliable partnerships, transparent practices, and consistent
@@ -566,7 +690,7 @@ export default function AboutSection() {
                 &mdash;building lasting relationships worldwide.
               </p>
 
-              <p>
+              <p className="about-copy-reveal">
                 Our vision{' '}
                 <em className="italic">
                   spans exports, imports, manufacturing, and distribution,
@@ -578,7 +702,7 @@ export default function AboutSection() {
         </div>
 
         {/* Bottom-Right Yellow Gold Social Strip (Sleek Pill Matching Desired Icon Proportions) */}
-        <div className="about-reveal pointer-events-auto mb-1 mt-4 flex justify-center opacity-0 sm:mb-2 lg:mb-2.5 lg:ml-auto lg:mt-2 lg:w-auto lg:justify-end lg:pr-20 xl:mb-3 xl:pr-24">
+        <div className="about-social-reveal pointer-events-auto mb-1 mt-4 flex justify-center sm:mb-2 lg:mb-2.5 lg:ml-auto lg:mt-2 lg:w-auto lg:justify-end lg:pr-20 xl:mb-3 xl:pr-24">
           <div
             aria-label="Connect with Setuvane International LLP on social media"
             className="inline-flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-2 rounded-[13px] bg-[#ECC246]/95 px-[11px] py-[7px] shadow-[0_8px_24px_rgba(15,23,42,0.18)] backdrop-blur-[2px] sm:flex-nowrap sm:gap-0 sm:divide-x sm:divide-[#946E15]/55 lg:rounded-[15px] lg:px-[14px] lg:py-[8px]"
@@ -590,7 +714,9 @@ export default function AboutSection() {
                 aria-label={item.name}
                 className="inline-flex shrink-0 items-center justify-center px-[9px] py-[1.5px] transition-transform duration-150 hover:scale-105 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] sm:px-[13px] lg:px-[16px] xl:px-[18px]"
               >
-                {item.render()}
+                <span className="about-social-item inline-flex items-center">
+                  {item.render()}
+                </span>
               </a>
             ))}
           </div>

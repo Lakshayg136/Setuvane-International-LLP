@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CustomEase } from 'gsap/CustomEase';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger, CustomEase);
 
 const PRODUCTS_DATA = [
   {
@@ -15,9 +19,9 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-coal.png',
     heroAlt: 'Sculptural cluster of premium jet-black anthracite coal',
     gradient:
-      'radial-gradient(circle at 52% 46%, #344156 0%, #1B2433 48%, #0C111B 100%)',
+      'radial-gradient(circle at 52% 46%, #133B7A 0%, #09214F 48%, #04122E 100%)',
     glowColor: 'rgba(233, 185, 67, 0.16)',
-    accentHex: '#E9B943',
+    accentHex: '#F3C856',
   },
   {
     id: 'foxnut',
@@ -31,8 +35,8 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-foxnut.png',
     heroAlt: 'Dark wood bowl brimming with roasted ivory foxnuts',
     gradient:
-      'radial-gradient(circle at 52% 46%, #9B6131 0%, #6A3E1B 48%, #381E0A 100%)',
-    glowColor: 'rgba(253, 224, 155, 0.18)',
+      'radial-gradient(circle at 52% 46%, #17468C 0%, #0B275C 48%, #041434 100%)',
+    glowColor: 'rgba(253, 224, 155, 0.2)',
     accentHex: '#FCD34D',
   },
   {
@@ -47,8 +51,8 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-produce.png',
     heroAlt: 'Fresh Indian mangoes, pomegranates, apples, bananas, and greens',
     gradient:
-      'radial-gradient(circle at 52% 46%, #208A43 0%, #13612F 48%, #083318 100%)',
-    glowColor: 'rgba(163, 230, 53, 0.16)',
+      'radial-gradient(circle at 52% 46%, #14507C 0%, #0A2B5C 48%, #041434 100%)',
+    glowColor: 'rgba(134, 239, 172, 0.18)',
     accentHex: '#86EFAC',
   },
   {
@@ -63,7 +67,7 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-textile.png',
     heroAlt: 'Stacked folds of ivory cotton, linen, chambray, and indigo textiles',
     gradient:
-      'radial-gradient(circle at 52% 46%, #235BB7 0%, #143D82 48%, #091F4A 100%)',
+      'radial-gradient(circle at 52% 46%, #1D57AD 0%, #0F3578 48%, #06183D 100%)',
     glowColor: 'rgba(57, 169, 232, 0.22)',
     accentHex: '#7DD3FC',
   },
@@ -79,8 +83,8 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-silk.png',
     heroAlt: 'Flowing champagne-gold mulberry silk fabric with wooden thread spool',
     gradient:
-      'radial-gradient(circle at 52% 46%, #8F1D2C 0%, #5B111C 48%, #2E060C 100%)',
-    glowColor: 'rgba(233, 185, 67, 0.2)',
+      'radial-gradient(circle at 52% 46%, #1B3B78 0%, #0B204F 48%, #041130 100%)',
+    glowColor: 'rgba(233, 185, 67, 0.22)',
     accentHex: '#FDE68A',
   },
   {
@@ -95,7 +99,7 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-spices.png',
     heroAlt: 'Wooden mortar with turmeric, Kashmiri chili, cardamom, and peppercorns',
     gradient:
-      'radial-gradient(circle at 52% 46%, #C24A16 0%, #8A2909 48%, #4A1203 100%)',
+      'radial-gradient(circle at 52% 46%, #17417F 0%, #0A2557 48%, #04122E 100%)',
     glowColor: 'rgba(251, 191, 36, 0.2)',
     accentHex: '#FBBF24',
   },
@@ -117,6 +121,148 @@ export default function ProductsSection() {
       hasSwitchedRef.current = true;
       return nextIdx;
     });
+  }, []);
+
+  // Architectural scroll-triggered section reveal (re-triggers cleanly on scroll)
+  useEffect(() => {
+    const stageEl = stageRef.current;
+    if (!stageEl) return undefined;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion) {
+      gsap.set(
+        stageEl.querySelectorAll(
+          '.products-enter-hero, .products-enter-highlights li, .products-enter-title, .products-enter-copy, .products-enter-controls'
+        ),
+        { x: 0, y: 0, scale: 1, opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }
+      );
+      return undefined;
+    }
+
+    const studioEase = CustomEase.create(
+      'products-studio-rise',
+      '0.16, 1, 0.28, 1'
+    );
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: stageEl,
+          start: 'top 76%',
+          end: 'bottom 20%',
+          toggleActions: 'restart reverse restart reverse',
+        },
+      });
+
+      tl.fromTo(
+        '.products-enter-glow',
+        { scale: 0.6, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 1.0,
+          ease: studioEase,
+          clearProps: 'transform',
+        },
+        0
+      )
+        .fromTo(
+          '.products-enter-hero',
+          { y: 56, scale: 0.84, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.9,
+            ease: studioEase,
+            clearProps: 'transform',
+          },
+          0.04
+        )
+        .fromTo(
+          '.products-enter-title',
+          { clipPath: 'inset(100% 0% 0% 0%)', y: 24, opacity: 0 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            y: 0,
+            opacity: 1,
+            duration: 0.72,
+            ease: studioEase,
+            clearProps: 'clipPath,transform',
+          },
+          0.14
+        )
+        .fromTo(
+          '.products-enter-highlights li',
+          { x: -24, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.56,
+            stagger: 0.1,
+            ease: studioEase,
+            clearProps: 'transform',
+          },
+          0.18
+        )
+        .fromTo(
+          '.products-enter-copy',
+          { clipPath: 'inset(0% 0% 100% 0%)', y: 16, opacity: 0 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            y: 0,
+            opacity: 1,
+            duration: 0.68,
+            ease: studioEase,
+            clearProps: 'clipPath,transform',
+          },
+          0.26
+        )
+        .fromTo(
+          '.products-enter-cta',
+          { y: 14, scale: 0.92, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.55,
+            ease: studioEase,
+            clearProps: 'transform',
+          },
+          0.38
+        )
+        .fromTo(
+          '.products-enter-controls',
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            ease: studioEase,
+            clearProps: 'transform',
+          },
+          0.28
+        )
+        .fromTo(
+          '.products-enter-thumb',
+          { y: 24, scale: 0.86, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.52,
+            stagger: 0.065,
+            ease: studioEase,
+            clearProps: 'transform',
+          },
+          0.34
+        );
+    }, stageEl);
+
+    return () => ctx.revert();
   }, []);
 
   // Subtle compositor entrance whenever user switches product
@@ -199,7 +345,7 @@ export default function ProductsSection() {
         onKeyDown={handleStageKeyDown}
         aria-roledescription="Product showcase carousel"
         aria-label="Featured Indian export products"
-        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0D131D] text-white outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60"
+        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#04122E] text-white outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60"
       >
         {/* Crossfading Per-Product Studio Radial Backdrops (Compositor Opacity Only) */}
         {PRODUCTS_DATA.map((prod, idx) => (
@@ -217,7 +363,7 @@ export default function ProductsSection() {
         {/* Soft Center Radial Studio Halo */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+          className="products-enter-glow pointer-events-none absolute inset-0 transition-opacity duration-500"
           style={{
             background: `radial-gradient(circle at 50% 48%, ${activeProduct.glowColor} 0%, transparent 62%)`,
           }}
@@ -232,12 +378,12 @@ export default function ProductsSection() {
           <div className="my-auto grid flex-1 grid-cols-1 items-center justify-items-center gap-5 py-4 md:h-[310px] md:flex-none md:grid-cols-[1fr_auto_1fr] md:gap-6 lg:h-[345px] lg:gap-8 xl:h-[385px] xl:gap-10">
             <ul
               aria-label={`${activeProduct.name} key highlights`}
-              className="stage-highlights-block order-3 justify-self-center space-y-2.5 md:order-1 md:justify-self-center md:space-y-3 md:px-3 lg:pl-4"
+              className="products-enter-highlights stage-highlights-block order-3 justify-self-center space-y-2.5 md:order-1 md:justify-self-center md:space-y-3 md:px-3 lg:pl-4"
             >
               {activeProduct.highlights.map((spec) => (
                 <li
                   key={spec}
-                  className="flex items-center gap-2.5 font-['Poppins',sans-serif] text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white/95 sm:gap-3 sm:text-[0.78rem] lg:whitespace-nowrap lg:text-[0.8rem]"
+                  className="flex items-center gap-2.5 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white/95 sm:gap-3 sm:text-[0.78rem] lg:whitespace-nowrap lg:text-[0.8rem]"
                 >
                   <span
                     aria-hidden="true"
@@ -252,27 +398,29 @@ export default function ProductsSection() {
               ))}
             </ul>
 
-            <div className="stage-hero-visual pointer-events-none relative order-1 flex h-[215px] w-[260px] items-center justify-center sm:h-[250px] sm:w-[300px] md:order-2 lg:h-[305px] lg:w-[340px] xl:h-[350px] xl:w-[380px]">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-6 rounded-full opacity-80 blur-2xl"
-                style={{
-                  background:
-                    'radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 68%)',
-                }}
-              />
-              <img
-                key={activeProduct.id}
-                src={activeProduct.heroImg}
-                alt={activeProduct.heroAlt}
-                className="relative z-10 h-full w-full select-none object-contain drop-shadow-[0_28px_40px_rgba(0,0,0,0.52)]"
-              />
+            <div className="products-enter-hero order-1 flex items-center justify-center md:order-2">
+              <div className="stage-hero-visual pointer-events-none relative flex h-[215px] w-[260px] items-center justify-center sm:h-[250px] sm:w-[300px] lg:h-[305px] lg:w-[340px] xl:h-[350px] xl:w-[380px]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-6 rounded-full opacity-80 blur-2xl"
+                  style={{
+                    background:
+                      'radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 68%)',
+                  }}
+                />
+                <img
+                  key={activeProduct.id}
+                  src={activeProduct.heroImg}
+                  alt={activeProduct.heroAlt}
+                  className="relative z-10 h-full w-full select-none object-contain drop-shadow-[0_28px_40px_rgba(0,0,0,0.52)]"
+                />
+              </div>
             </div>
 
-            <div className="order-2 flex w-full justify-center md:order-3 md:justify-center md:px-3">
+            <div className="products-enter-title order-2 flex w-full justify-center md:order-3 md:justify-center md:px-3">
               <h2
                 id="products-stage-heading"
-                className="stage-backdrop-word pointer-events-none select-none whitespace-pre-line text-center font-['Bebas_Neue',sans-serif] uppercase leading-[0.88] tracking-[0.04em] text-white/95 md:text-left"
+                className="stage-backdrop-word pointer-events-none select-none whitespace-pre-line text-center font-display uppercase leading-[0.88] tracking-[0.04em] text-white/95 md:text-left"
                 style={{
                   fontSize:
                     activeProduct.id === 'produce'
@@ -289,9 +437,9 @@ export default function ProductsSection() {
           {/* Bottom Split: Left Export Details & CTA | Right Product Switcher */}
           <div className="flex flex-col justify-between gap-6 lg:min-h-[12.25rem] lg:flex-row lg:items-end lg:gap-8 xl:min-h-[13rem]">
             {/* Left Copy Block */}
-            <div className="stage-copy-block w-full max-w-[30rem]">
+            <div className="products-enter-copy stage-copy-block w-full max-w-[30rem]">
               <p
-                className="truncate font-['Poppins',sans-serif] text-[0.75rem] font-medium uppercase tracking-[0.16em] opacity-85"
+                className="truncate font-sans text-[0.75rem] font-medium uppercase tracking-[0.16em] opacity-90"
                 style={{ color: activeProduct.accentHex }}
               >
                 {activeProduct.category} &bull; {activeProduct.headlineTag}
@@ -301,12 +449,12 @@ export default function ProductsSection() {
                 {activeProduct.description}
               </p>
 
-              <div className="mt-4">
+              <div className="products-enter-cta mt-4">
                 <a
                   href={`mailto:info@setuvane.com?subject=${encodeURIComponent(
                     `Export Inquiry: ${activeProduct.name}`
                   )}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#F4F3EE] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.09em] text-[#111827] shadow-lg transition-all duration-150 hover:scale-[1.03] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 sm:text-[0.8125rem]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#991B2B] px-7 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-white shadow-lg transition-all duration-150 hover:scale-[1.03] hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#04122E] sm:text-[0.8125rem]"
                 >
                   <span>Request Quote</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -317,7 +465,7 @@ export default function ProductsSection() {
             {/* Right Product Counter + Navigation + Numbered Tile Strip */}
             <div className="flex w-full shrink-0 flex-col items-start gap-3.5 lg:w-auto lg:mr-8 xl:mr-12">
               {/* Row 1: Counter [01 / 06] + Subtle Circular Arrows */}
-              <div className="flex items-center gap-4">
+              <div className="products-enter-controls flex items-center gap-4">
                 <div className="flex items-baseline font-sans leading-none tabular-nums">
                   <span className="inline-block min-w-[2.15ch] text-[1.75rem] font-bold tracking-[-0.02em] text-white sm:text-[2rem]">
                     0{activeIndex + 1}
@@ -364,7 +512,7 @@ export default function ProductsSection() {
                       type="button"
                       aria-selected={isActive}
                       onClick={() => selectProduct(idx)}
-                      className="group flex flex-col items-start text-left focus-visible:outline-none"
+                      className="products-enter-thumb group flex flex-col items-start text-left focus-visible:outline-none"
                     >
                       <span
                         className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[12px] p-1.5 transition-all duration-200 sm:h-[58px] sm:w-[58px] xl:h-[64px] xl:w-[64px] ${
@@ -386,7 +534,7 @@ export default function ProductsSection() {
                           className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-black/65 to-transparent"
                         />
 
-                        <span className="pointer-events-none absolute bottom-1 left-1.5 font-mono text-[10px] font-medium leading-none tracking-wider text-white/90">
+                        <span className="pointer-events-none absolute bottom-1 left-1.5 font-sans text-[10px] font-semibold leading-none tracking-wider tabular-nums text-white/95">
                           0{idx + 1}
                         </span>
                       </span>
