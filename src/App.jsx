@@ -14,6 +14,7 @@ import AboutSection from './components/AboutSection';
 import ProductsSection from './components/ProductsSection';
 import CertificatesSection from './components/CertificatesSection';
 import WhatWeDoSection from './components/WhatWeDoSection';
+import LeadershipFooterSection from './components/LeadershipFooterSection';
 
 gsap.registerPlugin(CustomEase);
 
@@ -303,6 +304,7 @@ export default function App() {
       const productsEl = document.getElementById('products');
       const certificatesEl = document.getElementById('certificates');
       const whatWeDoEl = document.getElementById('what-we-do');
+      const leadershipEl = document.getElementById('leadership');
 
       const aboutTop = aboutEl ? aboutEl.getBoundingClientRect().top : Infinity;
       const productsTop = productsEl
@@ -314,9 +316,14 @@ export default function App() {
       const whatWeDoTop = whatWeDoEl
         ? whatWeDoEl.getBoundingClientRect().top
         : Infinity;
+      const leadershipTop = leadershipEl
+        ? leadershipEl.getBoundingClientRect().top
+        : Infinity;
       const vhMid = window.innerHeight * 0.45;
 
-      if (whatWeDoTop <= vhMid) {
+      if (leadershipTop <= vhMid) {
+        setActiveNav('');
+      } else if (whatWeDoTop <= vhMid) {
         setActiveNav('Services');
       } else if (certificatesTop <= vhMid) {
         setActiveNav('Certificates');
@@ -328,7 +335,9 @@ export default function App() {
         setActiveNav('Home');
       }
 
-      setIsOverBlue(aboutTop <= 56 && certificatesTop > 56);
+      setIsOverBlue(
+        (aboutTop <= 56 && certificatesTop > 56) || leadershipTop <= 56
+      );
     };
 
     updateScrollState();
@@ -801,10 +810,14 @@ export default function App() {
       {/* What We Do: 4 Core Strategic Pillars */}
       <WhatWeDoSection />
 
+      {/* Final Page: Split Leadership Showcase (~50%) + Corporate Footer (#contact) */}
+      <LeadershipFooterSection onNavigate={handleNavClick} />
+
       {/* Persistent Floating Contact Buttons Across All Pages */}
       <div
-        className={`fixed bottom-3 right-4 z-40 flex flex-row items-center gap-2.5 transition-opacity duration-300 md:bottom-8 md:right-8 md:flex-col md:items-end md:gap-3.5 ${introComplete ? 'opacity-100' : 'pointer-events-none opacity-0'
-          }`}
+        className={`fixed bottom-3 right-4 z-40 flex flex-row items-center gap-2.5 transition-opacity duration-300 md:bottom-8 md:right-8 md:flex-col md:items-end md:gap-3.5 ${
+          introComplete ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
       >
         <a
           href="mailto:info@setuvane.com"

@@ -19,9 +19,9 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-coal.png',
     heroAlt: 'Sculptural cluster of premium jet-black anthracite coal',
     gradient:
-      'radial-gradient(circle at 52% 46%, #133B7A 0%, #09214F 48%, #04122E 100%)',
+      'radial-gradient(circle at 52% 46%, #344156 0%, #1B2433 48%, #0C111B 100%)',
     glowColor: 'rgba(233, 185, 67, 0.16)',
-    accentHex: '#F3C856',
+    accentHex: '#E9B943',
   },
   {
     id: 'foxnut',
@@ -35,8 +35,8 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-foxnut.png',
     heroAlt: 'Dark wood bowl brimming with roasted ivory foxnuts',
     gradient:
-      'radial-gradient(circle at 52% 46%, #17468C 0%, #0B275C 48%, #041434 100%)',
-    glowColor: 'rgba(253, 224, 155, 0.2)',
+      'radial-gradient(circle at 52% 46%, #9B6131 0%, #6A3E1B 48%, #381E0A 100%)',
+    glowColor: 'rgba(253, 224, 155, 0.18)',
     accentHex: '#FCD34D',
   },
   {
@@ -51,8 +51,8 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-produce.png',
     heroAlt: 'Fresh Indian mangoes, pomegranates, apples, bananas, and greens',
     gradient:
-      'radial-gradient(circle at 52% 46%, #14507C 0%, #0A2B5C 48%, #041434 100%)',
-    glowColor: 'rgba(134, 239, 172, 0.18)',
+      'radial-gradient(circle at 52% 46%, #208A43 0%, #13612F 48%, #083318 100%)',
+    glowColor: 'rgba(163, 230, 53, 0.16)',
     accentHex: '#86EFAC',
   },
   {
@@ -67,7 +67,7 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-textile.png',
     heroAlt: 'Stacked folds of ivory cotton, linen, chambray, and indigo textiles',
     gradient:
-      'radial-gradient(circle at 52% 46%, #1D57AD 0%, #0F3578 48%, #06183D 100%)',
+      'radial-gradient(circle at 52% 46%, #235BB7 0%, #143D82 48%, #091F4A 100%)',
     glowColor: 'rgba(57, 169, 232, 0.22)',
     accentHex: '#7DD3FC',
   },
@@ -83,8 +83,8 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-silk.png',
     heroAlt: 'Flowing champagne-gold mulberry silk fabric with wooden thread spool',
     gradient:
-      'radial-gradient(circle at 52% 46%, #1B3B78 0%, #0B204F 48%, #041130 100%)',
-    glowColor: 'rgba(233, 185, 67, 0.22)',
+      'radial-gradient(circle at 52% 46%, #8F1D2C 0%, #5B111C 48%, #2E060C 100%)',
+    glowColor: 'rgba(233, 185, 67, 0.2)',
     accentHex: '#FDE68A',
   },
   {
@@ -99,7 +99,7 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-spices.png',
     heroAlt: 'Wooden mortar with turmeric, Kashmiri chili, cardamom, and peppercorns',
     gradient:
-      'radial-gradient(circle at 52% 46%, #17417F 0%, #0A2557 48%, #04122E 100%)',
+      'radial-gradient(circle at 52% 46%, #C24A16 0%, #8A2909 48%, #4A1203 100%)',
     glowColor: 'rgba(251, 191, 36, 0.2)',
     accentHex: '#FBBF24',
   },
@@ -345,7 +345,7 @@ export default function ProductsSection() {
         onKeyDown={handleStageKeyDown}
         aria-roledescription="Product showcase carousel"
         aria-label="Featured Indian export products"
-        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#04122E] text-white outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60"
+        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0D131D] text-white outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60"
       >
         {/* Crossfading Per-Product Studio Radial Backdrops (Compositor Opacity Only) */}
         {PRODUCTS_DATA.map((prod, idx) => (
@@ -454,7 +454,7 @@ export default function ProductsSection() {
                   href={`mailto:info@setuvane.com?subject=${encodeURIComponent(
                     `Export Inquiry: ${activeProduct.name}`
                   )}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#991B2B] px-7 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-white shadow-lg transition-all duration-150 hover:scale-[1.03] hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#04122E] sm:text-[0.8125rem]"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#991B2B] px-7 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-white shadow-lg transition-all duration-150 hover:scale-[1.03] hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 sm:text-[0.8125rem]"
                 >
                   <span>Request Quote</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
