@@ -4,20 +4,7 @@
 
 :root {
   --sky-top: #f8fafc;
-  --sky-mid: #fff8eb;
-  --sky-horizon: rgba(253, 230, 138, 0.35);
-  --ocean-deep: #0b192c;
-  --ocean-mid: #162d4d;
-  --ocean-highlight: #1e3a5f;
-  --gold-primary: #e5a93c;
-  --gold-amber: #b45309;
-  --plimsoll-red: #dc2626;
   --ink-primary: #0f172a;
-  --ink-secondary: #475569;
-  --container-1: #d97706;
-  --container-2: #1e3a8a;
-  --container-3: #0f766e;
-  --container-4: #0369a1;
 }
 
 @layer base {
@@ -53,10 +40,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-}
-
-.text-balance {
-  text-wrap: balance;
 }
 
 .text-pretty {
