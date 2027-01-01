@@ -19,7 +19,7 @@ const PRODUCTS_DATA = [
     heroImg: '/images/products/hero-coal.png',
     heroAlt: 'Sculptural cluster of premium jet-black anthracite coal',
     gradient:
-      'radial-gradient(circle at 52% 46%, #344156 0%, #1B2433 48%, #0C111B 100%)',
+      'radial-gradient(circle at 52% 46%, #1E3A5F 0%, #0E2240 48%, #041348 100%)',
     glowColor: 'rgba(233, 185, 67, 0.16)',
     accentHex: '#E9B943',
   },
@@ -105,7 +105,7 @@ const PRODUCTS_DATA = [
   },
 ];
 
-export default function ProductsSection() {
+export default function ProductsSection({ requestedProduct, onRequestQuote }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const stageRef = useRef(null);
   const stageInnerRef = useRef(null);
@@ -122,6 +122,14 @@ export default function ProductsSection() {
       return nextIdx;
     });
   }, []);
+
+  useEffect(() => {
+    if (!requestedProduct?.id) return;
+    const idx = PRODUCTS_DATA.findIndex((p) => p.id === requestedProduct.id);
+    if (idx !== -1) {
+      selectProduct(idx);
+    }
+  }, [requestedProduct, selectProduct]);
 
   // Architectural scroll-triggered section reveal (re-triggers cleanly on scroll)
   useEffect(() => {
@@ -450,15 +458,16 @@ export default function ProductsSection() {
               </p>
 
               <div className="products-enter-cta mt-4">
-                <a
-                  href={`mailto:info@setuvane.com?subject=${encodeURIComponent(
-                    `Export Inquiry: ${activeProduct.name}`
-                  )}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#991B2B] px-7 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-white shadow-lg transition-all duration-150 hover:scale-[1.03] hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 sm:text-[0.8125rem]"
+                <button
+                  type="button"
+                  onClick={() =>
+                    onRequestQuote?.(`Export Inquiry — ${activeProduct.name}`)
+                  }
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#991B2B] px-7 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-white shadow-lg transition-all duration-150 hover:scale-[1.03] hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 sm:text-[0.8125rem]"
                 >
                   <span>Request Quote</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </button>
               </div>
             </div>
 
@@ -515,7 +524,7 @@ export default function ProductsSection() {
                       className="products-enter-thumb group flex flex-col items-start text-left focus-visible:outline-none"
                     >
                       <span
-                        className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[12px] p-1.5 transition-all duration-200 sm:h-[58px] sm:w-[58px] xl:h-[64px] xl:w-[64px] ${
+                        className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[12px] p-1.5 transition-all duration-200 sm:h-[64px] sm:w-[64px] xl:h-[70px] xl:w-[70px] ${
                           isActive
                             ? 'ring-[1.5px] ring-[#F4F3EE] ring-offset-2 ring-offset-black/20 shadow-lg'
                             : 'border border-white/15 opacity-80 group-hover:border-white/45 group-hover:opacity-100'

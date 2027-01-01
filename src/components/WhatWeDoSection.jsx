@@ -17,7 +17,7 @@ const PILLARS = [
     label: 'Trade Brokerage & Logistics',
     summary:
       'Commission agency, customs clearance, and end-to-end freight coordination.',
-    desktopHeightClass: 'lg:h-[168px] xl:h-[192px]',
+    desktopHeightClass: 'lg:h-[168px] xl:h-[188px]',
     mobileHeightClass: 'h-[150px] sm:h-[175px]',
   },
   {
@@ -28,8 +28,8 @@ const PILLARS = [
     label: 'Processing, Grading & Private Label',
     summary:
       'Sorting, roasting, custom packaging, and OEM branding.',
-    desktopHeightClass: 'lg:h-[245px] xl:h-[282px]',
-    mobileHeightClass: 'h-[205px] sm:h-[238px]',
+    desktopHeightClass: 'lg:h-[238px] xl:h-[268px]',
+    mobileHeightClass: 'h-[200px] sm:h-[230px]',
   },
   {
     id: 'import-export',
@@ -39,8 +39,8 @@ const PILLARS = [
     label: 'Global Import & Export',
     summary:
       'Direct cross-border sourcing and compliant international trade.',
-    desktopHeightClass: 'lg:h-[335px] xl:h-[382px]',
-    mobileHeightClass: 'h-[270px] sm:h-[312px]',
+    desktopHeightClass: 'lg:h-[308px] xl:h-[344px]',
+    mobileHeightClass: 'h-[255px] sm:h-[295px]',
   },
   {
     id: 'distribution',
@@ -50,12 +50,12 @@ const PILLARS = [
     label: 'Wholesale, Retail & E-Commerce',
     summary:
       'Bulk B2B supply for stockists, retail chains, and online marketplaces.',
-    desktopHeightClass: 'lg:h-[208px] xl:h-[238px]',
+    desktopHeightClass: 'lg:h-[198px] xl:h-[224px]',
     mobileHeightClass: 'h-[180px] sm:h-[210px]',
   },
 ];
 
-export default function WhatWeDoSection() {
+export default function WhatWeDoSection({ onRequestQuote }) {
   const [hoveredId, setHoveredId] = useState(null);
   const sectionRef = useRef(null);
 
@@ -236,7 +236,7 @@ export default function WhatWeDoSection() {
       id="what-we-do"
       ref={sectionRef}
       aria-labelledby="what-we-do-heading"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-white text-[#0B1F3A]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#EDF4FC] via-[#F7FAFE] to-white text-[#0B1F3A]"
     >
       {/* Subtle Faint Monochrome World Map Accent on Upper-Right */}
       <img
@@ -257,7 +257,7 @@ export default function WhatWeDoSection() {
                 className="wwd-eyebrow-rule h-[1.5px] w-10 shrink-0 rounded-full bg-[#A61C28]"
               />
               <span className="font-sans text-[12px] font-semibold uppercase tracking-[0.22em] text-[#0B1F3A]">
-                What We Do
+                Our Capabilities
               </span>
             </div>
 
@@ -276,9 +276,10 @@ export default function WhatWeDoSection() {
             <p className="font-sans text-[0.96rem] font-normal leading-[1.52] tracking-[-0.01em] text-[#334155] sm:text-[1.02rem] lg:text-[1.04rem]">
               Building global connections through trusted trade, superior quality, and end-to-end solutions.
             </p>
-            <a
-              href="mailto:info@setuvane.com?subject=Trade%20%26%20Services%20Inquiry"
-              className="group mt-2.5 inline-flex items-center gap-1.5 font-sans text-[0.84rem] font-semibold tracking-[-0.01em] text-[#991B2B] transition-colors duration-200 hover:text-[#0B1F3A] focus-visible:outline-none focus-visible:underline"
+            <button
+              type="button"
+              onClick={() => onRequestQuote?.('Trade & Services Inquiry')}
+              className="group mt-2.5 inline-flex cursor-pointer items-center gap-1.5 font-sans text-[0.84rem] font-semibold tracking-[-0.01em] text-[#991B2B] transition-colors duration-200 hover:text-[#0B1F3A] focus-visible:outline-none focus-visible:underline"
             >
               <span>Request a Quote</span>
               <ArrowRight
@@ -286,14 +287,14 @@ export default function WhatWeDoSection() {
                 strokeWidth={2.2}
                 aria-hidden="true"
               />
-            </a>
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Borderless Staggered 4-Pillar Architectural Stage Anchored Flush at Bottom Edge */}
-      <div className="relative z-10 mx-auto w-full max-w-[92rem] overflow-hidden px-6 pb-0 pt-8 sm:px-10 lg:-mt-8 lg:px-14 lg:pr-[7.5rem] lg:pt-6 xl:-mt-10 xl:pr-[8.5rem] xl:pt-7">
-        <div className="relative z-10 grid grid-cols-2 items-end gap-x-5 gap-y-12 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-5 xl:gap-x-7">
+      {/* Borderless Staggered 4-Pillar Architectural Stage: Aligned Top Headers + Rising Columns */}
+      <div className="relative z-10 mx-auto w-full max-w-[92rem] overflow-hidden px-6 pb-0 pt-8 sm:px-10 lg:mt-4 lg:px-14 lg:pr-[7.5rem] lg:pt-4 xl:mt-6 xl:pr-[8.5rem] xl:pt-5">
+        <div className="relative z-10 grid grid-cols-2 items-stretch gap-x-5 gap-y-12 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-5 xl:gap-x-7">
           {PILLARS.map((pillar) => {
             const isHovered = hoveredId === pillar.id;
 
@@ -305,12 +306,12 @@ export default function WhatWeDoSection() {
                 aria-label={pillar.label}
                 onMouseEnter={() => setHoveredId(pillar.id)}
                 onMouseLeave={() => setHoveredId(null)}
-                className="group relative flex cursor-pointer flex-col items-center text-center outline-none"
+                className="group relative flex h-full cursor-pointer flex-col items-center justify-between text-center outline-none"
               >
-                {/* Masked Upward Reveal Icon, Title, Crimson Rule & Description */}
+                {/* Aligned Top Editorial Row: Icon, Title, Crimson Rule & Description */}
                 <div
                   data-wwd-text={pillar.id}
-                  className="mb-3 px-1 will-change-[clip-path,transform,opacity] xl:mb-3.5"
+                  className="mb-5 px-1 will-change-[clip-path,transform,opacity] xl:mb-6"
                 >
                   <div
                     className={`flex flex-col items-center transition-transform duration-300 ease-out ${isHovered ? '-translate-y-[8px]' : 'translate-y-0'
@@ -354,7 +355,7 @@ export default function WhatWeDoSection() {
                 {/* Flush Floor Portal Mask (No Rings, Attached Cleanly to Bottom Edge) */}
                 <div
                   data-wwd-anchor={pillar.id}
-                  className="relative flex w-full flex-col items-center justify-end"
+                  className="relative mt-auto flex w-full flex-col items-center justify-end"
                 >
                   <div className="pointer-events-none relative z-10 -mx-10 -mb-5 -mt-8 overflow-hidden px-10 pt-11">
                     <div

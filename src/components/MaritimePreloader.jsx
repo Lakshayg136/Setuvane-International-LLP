@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
-const SESSION_KEY = 'setuvane_intro_seen';
-
 function shouldBypassOnMount(forcePlay) {
   if (typeof window === 'undefined') return true;
 
@@ -13,14 +11,7 @@ function shouldBypassOnMount(forcePlay) {
   if (prefersReducedMotion) return true;
   if (forcePlay) return false;
 
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('intro') === '1') return false;
-
-  try {
-    return window.sessionStorage.getItem(SESSION_KEY) === 'true';
-  } catch {
-    return false;
-  }
+  return false;
 }
 
 function lockDocumentScroll() {
@@ -122,11 +113,6 @@ export default function MaritimePreloader({ onComplete, forcePlay = false }) {
   const finishPreloader = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
-    try {
-      window.sessionStorage.setItem(SESSION_KEY, 'true');
-    } catch {
-      // Ignore storage failures in restricted contexts
-    }
     unlockDocumentScroll();
     setVisible(false);
     onCompleteRef.current?.();

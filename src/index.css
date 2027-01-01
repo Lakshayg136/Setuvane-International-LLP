@@ -70,9 +70,51 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* Native <dialog> modal scroll containment & visual polish */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-requirements-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @starting-style {
+    .contact-requirements-dialog[open] {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+  }
+}
+
+.contact-requirements-dialog :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

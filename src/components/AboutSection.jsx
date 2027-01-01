@@ -29,11 +29,11 @@ function DiagonalWhiteBands() {
 
 function WhatsAppBadge() {
   return (
-    <span className="inline-flex items-center gap-2">
+    <span className="inline-flex items-center gap-2.5">
       <svg
         aria-hidden="true"
         viewBox="0 0 32 32"
-        className="h-[20px] w-[20px] shrink-0 lg:h-[22px] lg:w-[22px]"
+        className="h-[24px] w-[24px] shrink-0 lg:h-[28px] lg:w-[28px] xl:h-[30px] xl:w-[30px]"
       >
         <defs>
           <linearGradient id="wa-badge-grad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -49,7 +49,7 @@ function WhatsAppBadge() {
           d="M16 5.8c-5.6 0-10.1 4.5-10.1 10.05 0 1.94.56 3.81 1.61 5.44l-1.3 4.78 4.91-1.29a10.05 10.05 0 0 0 4.88 1.23c5.6 0 10.1-4.5 10.1-10.05S21.6 5.8 16 5.8Zm0 18.31c-1.48 0-2.92-.4-4.19-1.15l-.3-.18-2.91.77.77-2.84-.19-.31a8.18 8.18 0 0 1-1.29-4.44c0-4.5 3.69-8.15 8.21-8.15s8.21 3.65 8.21 8.15-3.69 8.15-8.21 8.15Zm4.5-6.13c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.21-.73-.65-1.22-1.46-1.37-1.71-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.47-.41-.41-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.66 4.24 3.74.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.14-1.17-.06-.1-.23-.17-.48-.29Z"
         />
       </svg>
-      <span className="font-sans text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[14.5px]">
+      <span className="font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[17px] xl:text-[18px]">
         WhatsApp
       </span>
     </span>
@@ -58,11 +58,11 @@ function WhatsAppBadge() {
 
 function InstagramBadge() {
   return (
-    <span className="inline-flex items-center gap-2">
+    <span className="inline-flex items-center gap-2.5">
       <svg
         aria-hidden="true"
         viewBox="0 0 32 32"
-        className="h-[20px] w-[20px] shrink-0 lg:h-[22px] lg:w-[22px]"
+        className="h-[24px] w-[24px] shrink-0 lg:h-[28px] lg:w-[28px] xl:h-[30px] xl:w-[30px]"
       >
         <defs>
           <radialGradient id="ig-badge-grad" cx="30%" cy="107%" r="150%">
@@ -94,7 +94,7 @@ function InstagramBadge() {
         />
         <circle cx="21.7" cy="10.3" r="1.4" fill="#FFFFFF" />
       </svg>
-      <span className="font-sans text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[14.5px]">
+      <span className="font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[17px] xl:text-[18px]">
         Instagram
       </span>
     </span>
@@ -103,11 +103,11 @@ function InstagramBadge() {
 
 function FacebookBadge() {
   return (
-    <span className="inline-flex items-center gap-2">
+    <span className="inline-flex items-center gap-2.5">
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="h-[20px] w-[20px] shrink-0 lg:h-[22px] lg:w-[22px]"
+        className="h-[24px] w-[24px] shrink-0 lg:h-[28px] lg:w-[28px] xl:h-[30px] xl:w-[30px]"
       >
         <circle cx="12" cy="12" r="10.8" fill="#FFFFFF" />
         <path
@@ -115,7 +115,7 @@ function FacebookBadge() {
           d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
         />
       </svg>
-      <span className="font-sans text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[14.5px]">
+      <span className="font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[17px] xl:text-[18px]">
         Facebook
       </span>
     </span>
@@ -124,11 +124,11 @@ function FacebookBadge() {
 
 function LinkedInBadge() {
   return (
-    <span className="inline-flex items-center gap-2">
+    <span className="inline-flex items-center gap-2.5">
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="h-[20px] w-[20px] shrink-0 lg:h-[22px] lg:w-[22px]"
+        className="h-[24px] w-[24px] shrink-0 lg:h-[28px] lg:w-[28px] xl:h-[30px] xl:w-[30px]"
       >
         <rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#FFFFFF" />
         <path
@@ -136,7 +136,7 @@ function LinkedInBadge() {
           d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
         />
       </svg>
-      <span className="font-sans text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[14.5px]">
+      <span className="font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[17px] xl:text-[18px]">
         LinkedIn
       </span>
     </span>
@@ -145,18 +145,18 @@ function LinkedInBadge() {
 
 function XBadge() {
   return (
-    <span className="inline-flex items-center gap-2">
-      <span className="inline-flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[5px] bg-[#111827] text-white lg:h-[22px] lg:w-[22px]">
+    <span className="inline-flex items-center gap-2.5">
+      <span className="inline-flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-[6px] bg-[#111827] text-white lg:h-[28px] lg:w-[28px] xl:h-[30px] xl:w-[30px]">
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="h-[12px] w-[12px] lg:h-[13px] lg:w-[13px]"
+          className="h-[14px] w-[14px] lg:h-[16px] lg:w-[16px]"
           fill="currentColor"
         >
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
       </span>
-      <span className="font-sans text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[14.5px]">
+      <span className="font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[17px] xl:text-[18px]">
         X
       </span>
     </span>
@@ -701,18 +701,18 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Bottom-Right Yellow Gold Social Strip (Sleek Pill Matching Desired Icon Proportions) */}
-        <div className="about-social-reveal pointer-events-auto mb-1 mt-4 flex justify-center sm:mb-2 lg:mb-2.5 lg:ml-auto lg:mt-2 lg:w-auto lg:justify-end lg:pr-20 xl:mb-3 xl:pr-24">
+        {/* Bottom-Right Yellow Gold Social Strip (Larger Pill Proportions, Clear Below Aircraft) */}
+        <div className="about-social-reveal pointer-events-auto mb-1 mt-4 flex justify-center sm:mb-2 lg:mb-1.5 lg:ml-auto lg:mt-1 lg:w-auto lg:justify-end lg:pr-16 xl:mb-2 xl:pr-20">
           <div
             aria-label="Connect with Setuvane International LLP on social media"
-            className="inline-flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-2 rounded-[13px] bg-[#ECC246]/95 px-[11px] py-[7px] shadow-[0_8px_24px_rgba(15,23,42,0.18)] backdrop-blur-[2px] sm:flex-nowrap sm:gap-0 sm:divide-x sm:divide-[#946E15]/55 lg:rounded-[15px] lg:px-[14px] lg:py-[8px]"
+            className="inline-flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-2.5 rounded-[16px] bg-[#ECC246]/95 px-4 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.18)] backdrop-blur-[2px] sm:flex-nowrap sm:gap-0 sm:divide-x sm:divide-[#946E15]/55 sm:px-3.5 sm:py-3 lg:rounded-[18px] lg:px-4 lg:py-3.5"
           >
             {SOCIAL_ITEMS.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
                 aria-label={item.name}
-                className="inline-flex shrink-0 items-center justify-center px-[9px] py-[1.5px] transition-transform duration-150 hover:scale-105 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] sm:px-[13px] lg:px-[16px] xl:px-[18px]"
+                className="inline-flex shrink-0 items-center justify-center px-3 py-[2px] transition-transform duration-150 hover:scale-105 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] sm:px-4 lg:px-[18px] xl:px-[22px]"
               >
                 <span className="about-social-item inline-flex items-center">
                   {item.render()}

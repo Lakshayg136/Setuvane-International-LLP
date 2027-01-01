@@ -23,11 +23,6 @@ const CERTIFICATE_LOGOS = [
     label: 'Ministry of Micro, Small and Medium Enterprises',
   },
   {
-    id: 'income-tax',
-    src: '/images/certs/income-tax.png',
-    label: 'Income Tax Department, Government of India',
-  },
-  {
     id: 'dgft',
     src: '/images/certs/dgft.png',
     label: 'Directorate General of Foreign Trade',
@@ -565,8 +560,8 @@ export default function CertificatesSection() {
               className="cert-rule-reveal w-[3.5px] shrink-0 rounded-full bg-[#9E2231]"
             />
             <p className="font-sans text-[1.05rem] font-normal leading-[1.48] tracking-[-0.01em] text-[#1E293B] sm:text-[1.18rem] xl:text-[1.28rem]">
-              At Setuvane International LLP, we uphold the highest standards of
-              compliance and transparency in our business practices.
+              Every consignment ships under verified IEC, GST, and ICEGATE customs
+              compliance alongside origin-tested quality inspection.
             </p>
           </div>
 

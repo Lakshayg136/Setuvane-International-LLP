@@ -15,6 +15,7 @@ import ProductsSection from './components/ProductsSection';
 import CertificatesSection from './components/CertificatesSection';
 import WhatWeDoSection from './components/WhatWeDoSection';
 import LeadershipFooterSection from './components/LeadershipFooterSection';
+import ContactModal from './components/ContactModal';
 
 gsap.registerPlugin(CustomEase);
 
@@ -196,6 +197,9 @@ export default function App() {
   const [activeNav, setActiveNav] = useState('Home');
   const [hoveredNav, setHoveredNav] = useState(null);
   const [isOverBlue, setIsOverBlue] = useState(false);
+  const [requestedProduct, setRequestedProduct] = useState(null);
+  const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [contactSubject, setContactSubject] = useState('');
   const heroRef = useRef(null);
   const navRef = useRef(null);
   const navIndicatorRef = useRef(null);
@@ -211,6 +215,30 @@ export default function App() {
 
   const handlePreloaderComplete = useCallback(() => {
     setIntroComplete(true);
+  }, []);
+
+  // Ensure page reloads always reset to top of Home after the opening preloader
+  useLayoutEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      window.history.replaceState(
+        null,
+        '',
+        window.location.pathname + window.location.search
+      );
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, []);
+
+  const handleSelectProduct = useCallback((productId) => {
+    setRequestedProduct({ id: productId, ts: Date.now() });
+  }, []);
+
+  const openContactModal = useCallback((subject = '') => {
+    setContactSubject(typeof subject === 'string' ? subject : '');
+    setContactModalOpen(true);
   }, []);
 
   const moveIndicator = useCallback((immediate = false) => {
@@ -463,7 +491,8 @@ export default function App() {
   }, [introComplete]);
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-white text-[#171717]">
+    <>
+      <div className="relative min-h-screen w-full overflow-x-hidden bg-white text-[#171717]">
       <MaritimePreloader onComplete={handlePreloaderComplete} />
 
       {/* Persistent Transparent Header Across Home & About Sections */}
@@ -552,12 +581,13 @@ export default function App() {
 
           {/* Burgundy CONTACT US Pill + Mobile Menu Button */}
           <div className="flex items-center gap-3">
-            <a
-              href="#contact"
-              className="hidden rounded-full bg-[#991B2B] px-8 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white shadow-sm transition-colors duration-150 hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 sm:inline-flex"
+            <button
+              type="button"
+              onClick={() => openContactModal('')}
+              className="hidden cursor-pointer rounded-full bg-[#991B2B] px-8 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white shadow-sm transition-colors duration-150 hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 sm:inline-flex"
             >
               CONTACT US
-            </a>
+            </button>
 
             <button
               type="button"
@@ -599,13 +629,16 @@ export default function App() {
                   </a>
                 );
               })}
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-1 inline-flex items-center justify-center rounded-full bg-[#991B2B] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white"
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openContactModal('');
+                }}
+                className="mt-1 inline-flex cursor-pointer items-center justify-center rounded-full bg-[#991B2B] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white"
               >
                 CONTACT US
-              </a>
+              </button>
             </div>
           </nav>
         )}
@@ -802,49 +835,63 @@ export default function App() {
       <AboutSection />
 
       {/* Products Section: Interactive Showcase + 6-Card Catalog Grid */}
-      <ProductsSection />
+      <ProductsSection
+        requestedProduct={requestedProduct}
+        onRequestQuote={openContactModal}
+      />
 
       {/* Certificates & Compliance Section */}
       <CertificatesSection />
 
       {/* What We Do: 4 Core Strategic Pillars */}
-      <WhatWeDoSection />
+      <WhatWeDoSection onRequestQuote={openContactModal} />
 
       {/* Final Page: Split Leadership Showcase (~50%) + Corporate Footer (#contact) */}
-      <LeadershipFooterSection onNavigate={handleNavClick} />
+      <LeadershipFooterSection
+        onNavigate={handleNavClick}
+        onSelectProduct={handleSelectProduct}
+      />
 
-      {/* Persistent Floating Contact Buttons Across All Pages */}
+      {/* Persistent Compact Floating Contact Buttons */}
       <div
-        className={`fixed bottom-3 right-4 z-40 flex flex-row items-center gap-2.5 transition-opacity duration-300 md:bottom-8 md:right-8 md:flex-col md:items-end md:gap-3.5 ${
+        className={`fixed bottom-3 right-3.5 z-40 flex flex-row items-center gap-2 transition-opacity duration-300 md:bottom-5 md:right-5 md:flex-col md:items-end md:gap-2.5 ${
           introComplete ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
         <a
           href="mailto:info@setuvane.com"
           aria-label="Email info@setuvane.com"
-          className="group relative block h-10 w-10 focus-visible:outline-none md:h-12 md:w-12"
+          className="group relative block h-10 w-10 focus-visible:outline-none md:h-11 md:w-11"
         >
           <span className="pointer-events-none absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-full border border-white/25 bg-[#0F172A]/90 px-4 py-2 text-xs font-medium tracking-wide text-white opacity-0 shadow-lg backdrop-blur-md transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none md:block md:text-[0.8125rem]">
             info@setuvane.com
           </span>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#E9B943] text-white shadow-[0_6px_18px_rgba(15,23,42,0.22)] ring-2 ring-[#E9B943] transition-transform duration-200 group-hover:scale-105 group-focus-visible:ring-[#171717] group-focus-visible:ring-offset-2 motion-reduce:transition-none md:h-12 md:w-12">
-            <Mail className="h-4 w-4 md:h-5 md:w-5" strokeWidth={2} aria-hidden="true" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#E9B943] text-white shadow-[0_6px_18px_rgba(15,23,42,0.22)] ring-2 ring-[#E9B943] transition-transform duration-200 group-hover:scale-105 group-focus-visible:ring-[#171717] group-focus-visible:ring-offset-2 motion-reduce:transition-none md:h-11 md:w-11">
+            <Mail className="h-4 w-4 md:h-[18px] md:w-[18px]" strokeWidth={2} aria-hidden="true" />
           </span>
         </a>
 
         <a
           href="tel:+919876543210"
           aria-label="Call +91 98765 43210"
-          className="group relative block h-10 w-10 focus-visible:outline-none md:h-12 md:w-12"
+          className="group relative block h-10 w-10 focus-visible:outline-none md:h-11 md:w-11"
         >
           <span className="pointer-events-none absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-full border border-white/25 bg-[#0F172A]/90 px-4 py-2 text-xs font-medium tracking-wide text-white opacity-0 shadow-lg backdrop-blur-md transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none md:block md:text-[0.8125rem]">
             +91 98765 43210
           </span>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#E9B943] text-white shadow-[0_6px_18px_rgba(15,23,42,0.22)] ring-2 ring-[#E9B943] transition-transform duration-200 group-hover:scale-105 group-focus-visible:ring-[#171717] group-focus-visible:ring-offset-2 motion-reduce:transition-none md:h-12 md:w-12">
-            <Phone className="h-4 w-4 md:h-5 md:w-5" strokeWidth={2} aria-hidden="true" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#E9B943] text-white shadow-[0_6px_18px_rgba(15,23,42,0.22)] ring-2 ring-[#E9B943] transition-transform duration-200 group-hover:scale-105 group-focus-visible:ring-[#171717] group-focus-visible:ring-offset-2 motion-reduce:transition-none md:h-11 md:w-11">
+            <Phone className="h-4 w-4 md:h-[18px] md:w-[18px]" strokeWidth={2} aria-hidden="true" />
           </span>
         </a>
       </div>
-    </div>
+      </div>
+
+      {/* Native Top-Layer Requirements Popup Modal */}
+      <ContactModal
+        isOpen={contactModalOpen}
+        initialSubject={contactSubject}
+        onClose={() => setContactModalOpen(false)}
+      />
+    </>
   );
 }
