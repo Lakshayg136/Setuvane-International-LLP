@@ -2,16 +2,6 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { CheckCircle2, ChevronDown, Mail, X } from 'lucide-react';
 import { COUNTRY_CODES } from '../data/countryCodes';
 
-const SUBJECT_SUGGESTIONS = [
-  'Export Inquiry — GI-Origin Foxnuts (Makhana)',
-  'Export Inquiry — Single-Origin Spices',
-  'Export Inquiry — Fresh Fruits & Vegetables',
-  'Export Inquiry — Cotton Textiles & Silk',
-  'Export Inquiry — Industrial Thermal Coal',
-  'Processing, Grading & Private Label (OEM)',
-  'Trade Brokerage & Logistics Partnership',
-];
-
 const INITIAL_FIELDS = {
   name: '',
   company: '',
@@ -49,11 +39,13 @@ export default function ContactModal({ isOpen, initialSubject = '', onClose }) {
     if (!dialog) return;
 
     if (isOpen && !dialog.open) {
+      formRef.current?.reset();
+      setFieldErrors({});
       setSubmittedPayload(null);
-      setFields((prev) => ({
-        ...prev,
+      setFields({
+        ...INITIAL_FIELDS,
         subject: initialSubject || '',
-      }));
+      });
       dialog.showModal();
       window.requestAnimationFrame(() => {
         formRef.current?.querySelector('input')?.focus({ preventScroll: true });
@@ -225,7 +217,7 @@ export default function ContactModal({ isOpen, initialSubject = '', onClose }) {
       aria-labelledby={titleId}
       onClose={handleDialogClose}
       onCancel={handleDialogCancel}
-      className="contact-requirements-dialog no-scrollbar fixed inset-0 m-auto max-h-[95svh] w-[calc(100vw-2rem)] max-w-[580px] overflow-y-auto rounded-[24px] border border-white/65 bg-transparent p-6 text-[#0F172A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_28px_80px_rgba(11,31,58,0.28)] backdrop-blur-2xl backdrop-saturate-150 sm:px-8 sm:py-7"
+      className="contact-requirements-dialog no-scrollbar fixed inset-0 m-auto max-h-[92dvh] w-[calc(100vw-1.5rem)] max-w-[580px] overflow-y-auto rounded-[24px] border border-white/65 bg-transparent p-5 text-[#0F172A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_28px_80px_rgba(11,31,58,0.28)] backdrop-blur-2xl backdrop-saturate-150 sm:w-[calc(100vw-2rem)] sm:px-8 sm:py-7"
       style={{
         backgroundImage:
           'linear-gradient(135deg, rgba(255,255,255,0.56) 0%, rgba(230,240,255,0.44) 55%, rgba(212,229,255,0.52) 100%)',
@@ -236,7 +228,7 @@ export default function ContactModal({ isOpen, initialSubject = '', onClose }) {
         type="button"
         onClick={() => dialogRef.current?.close()}
         aria-label="Close quote request dialog"
-        className="absolute right-5 top-5 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate-600 transition-colors duration-150 hover:bg-white/60 hover:text-[#0B1F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] sm:right-6 sm:top-6"
+        className="absolute right-4 top-4 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-slate-600 transition-colors duration-150 hover:bg-white/60 hover:text-[#0B1F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] sm:right-6 sm:top-6"
       >
         <X className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
       </button>
@@ -526,7 +518,7 @@ export default function ContactModal({ isOpen, initialSubject = '', onClose }) {
             </div>
           </div>
 
-          {/* Row 3: Subject (with quick trade suggestions via datalist) */}
+          {/* Row 3: Subject */}
           <div>
             <label
               htmlFor="quote-subject"
@@ -538,9 +530,8 @@ export default function ContactModal({ isOpen, initialSubject = '', onClose }) {
               id="quote-subject"
               name="subject"
               type="text"
-              list="quote-subject-suggestions"
               required
-              placeholder="Select or enter enquiry subject"
+              placeholder="Enter enquiry subject"
               enterKeyHint="next"
               value={fields.subject}
               onChange={handleChange}
@@ -551,11 +542,6 @@ export default function ContactModal({ isOpen, initialSubject = '', onClose }) {
               }
               className={FIELD_CLASSES}
             />
-            <datalist id="quote-subject-suggestions">
-              {SUBJECT_SUGGESTIONS.map((item) => (
-                <option key={item} value={item} />
-              ))}
-            </datalist>
             {fieldErrors.subject && (
               <p
                 id="quote-subject-err"

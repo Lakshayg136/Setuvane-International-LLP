@@ -49,7 +49,7 @@ function WhatsAppBadge() {
           d="M16 5.8c-5.6 0-10.1 4.5-10.1 10.05 0 1.94.56 3.81 1.61 5.44l-1.3 4.78 4.91-1.29a10.05 10.05 0 0 0 4.88 1.23c5.6 0 10.1-4.5 10.1-10.05S21.6 5.8 16 5.8Zm0 18.31c-1.48 0-2.92-.4-4.19-1.15l-.3-.18-2.91.77.77-2.84-.19-.31a8.18 8.18 0 0 1-1.29-4.44c0-4.5 3.69-8.15 8.21-8.15s8.21 3.65 8.21 8.15-3.69 8.15-8.21 8.15Zm4.5-6.13c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.21-.73-.65-1.22-1.46-1.37-1.71-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.47-.41-.41-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.66 4.24 3.74.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.14-1.17-.06-.1-.23-.17-.48-.29Z"
         />
       </svg>
-      <span className="font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[17px] xl:text-[18px]">
+      <span className="hidden font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] md:inline lg:text-[17px] xl:text-[18px]">
         WhatsApp
       </span>
     </span>
@@ -94,7 +94,7 @@ function InstagramBadge() {
         />
         <circle cx="21.7" cy="10.3" r="1.4" fill="#FFFFFF" />
       </svg>
-      <span className="font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[17px] xl:text-[18px]">
+      <span className="hidden font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] md:inline lg:text-[17px] xl:text-[18px]">
         Instagram
       </span>
     </span>
@@ -115,7 +115,7 @@ function FacebookBadge() {
           d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
         />
       </svg>
-      <span className="font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[17px] xl:text-[18px]">
+      <span className="hidden font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] md:inline lg:text-[17px] xl:text-[18px]">
         Facebook
       </span>
     </span>
@@ -136,7 +136,7 @@ function LinkedInBadge() {
           d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
         />
       </svg>
-      <span className="font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[17px] xl:text-[18px]">
+      <span className="hidden font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] md:inline lg:text-[17px] xl:text-[18px]">
         LinkedIn
       </span>
     </span>
@@ -156,7 +156,7 @@ function XBadge() {
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
       </span>
-      <span className="font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] lg:text-[17px] xl:text-[18px]">
+      <span className="hidden font-sans text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-[#111827] md:inline lg:text-[17px] xl:text-[18px]">
         X
       </span>
     </span>
@@ -303,7 +303,7 @@ export default function AboutSection() {
       if (!scrollEl || !sectionEl) return;
       const rect = sectionEl.getBoundingClientRect();
       const vh = window.innerHeight || 900;
-      const startOffset = window.innerWidth >= 1024 ? -210 : -105;
+      const startOffset = window.innerWidth >= 1024 ? -210 : 0;
       const raw = (vh - rect.top) / (vh * 0.72);
       const progress = Math.max(0, Math.min(1, raw));
       const targetY = startOffset * (1 - progress);
@@ -311,7 +311,7 @@ export default function AboutSection() {
 
       // Smoothly melt across the Hero->About seam while scrolling, then reveal pure royal blue under fixed white logo
       if (seamVeilRef.current) {
-        const veilOpacity = Math.max(0, Math.min(1, (rect.top - 16) / 130));
+        const veilOpacity = Math.max(0, Math.min(1, (rect.top - 16) / 56));
         gsap.set(seamVeilRef.current, { opacity: veilOpacity });
       }
     };
@@ -483,7 +483,7 @@ export default function AboutSection() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative isolate flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#0056DB] text-white"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-x-clip bg-[#0056DB] text-white lg:isolate lg:overflow-hidden"
       style={{
         background:
           'linear-gradient(140deg, #0862E6 0%, #0056DB 52%, #0046B8 100%)',
@@ -493,13 +493,13 @@ export default function AboutSection() {
       <div
         ref={seamVeilRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-28 md:h-40 lg:h-44"
+        className="pointer-events-none absolute inset-x-0 -top-[2px] z-0 h-28 md:h-40 lg:h-44"
       >
         <div
           className="hidden h-full w-full md:block"
           style={{
             background:
-              'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, #7CC0F5 54%, #0760E3 72%, #0760E3 100%)',
+              'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 23%, #EFF8FE 37%, #B3DEF8 46%, #4897E7 54%, #2B8AE6 58%, #0760E3 72%, #0760E3 100%)',
             WebkitMaskImage:
               'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.62) 32%, rgba(0,0,0,0.2) 68%, rgba(0,0,0,0) 100%)',
             maskImage:
@@ -510,7 +510,7 @@ export default function AboutSection() {
           className="h-full w-full md:hidden"
           style={{
             background:
-              'linear-gradient(to bottom, #0760E3 0%, rgba(7, 96, 227, 0.55) 45%, rgba(0, 86, 219, 0) 100%)',
+              'linear-gradient(to bottom, #0056DB 0%, rgba(0, 86, 219, 0.55) 45%, rgba(0, 86, 219, 0) 100%)',
           }}
         />
       </div>
@@ -539,10 +539,22 @@ export default function AboutSection() {
         }}
       />
 
-      {/* Scroll-Driven Lowering -> Continuous Crane Swing -> Hover Jiggle */}
+      {/* Air Freight Cargo Plane: Positioned Vertically Above the Hanging Containers */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative z-[25] ml-auto mr-2 mt-3 w-[82%] max-w-[390px] sm:mr-6 sm:mt-4 sm:w-[78%] sm:max-w-[460px] md:mx-auto md:w-[78%] md:max-w-[580px] lg:absolute lg:inset-auto lg:left-auto lg:right-[2.5%] lg:top-[4.5%] lg:z-[15] lg:m-0 lg:w-[49%] lg:max-w-[710px] xl:right-[3%] xl:top-[5%] xl:w-[50%] xl:max-w-[730px]"
+      >
+        <img
+          src="/images/about-plane.png"
+          alt=""
+          className="about-plane-reveal h-auto w-full select-none object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.34)]"
+        />
+      </div>
+
+      {/* Scroll-Driven Lowering -> Continuous Crane Swing -> Hover Jiggle (Below Plane) */}
       <div
         ref={scrollRigRef}
-        className="pointer-events-none relative z-10 mx-auto mt-10 w-[88%] max-w-[490px] will-change-transform lg:absolute lg:mx-0 lg:right-[0.5%] lg:top-[14px] lg:mt-0 lg:w-[57%] lg:max-w-[850px] xl:right-[1%] xl:top-[20px] xl:w-[58.5%] xl:max-w-[890px]"
+        className="pointer-events-none relative z-20 -ml-[2%] -mt-[3.5rem] w-[104%] max-w-[500px] will-change-transform sm:mx-auto sm:-mt-[4.25rem] sm:w-[90%] sm:max-w-[560px] md:-ml-[3%] md:-mt-[7rem] md:mr-0 md:w-[104%] md:max-w-[800px] lg:absolute lg:z-10 lg:mx-0 lg:ml-0 lg:right-[0.5%] lg:top-[16.5%] lg:mt-0 lg:w-[53%] lg:max-w-[780px] xl:right-[1%] xl:top-[20.5%] xl:w-[55.5%] xl:max-w-[830px]"
       >
         <div
           ref={containersRef}
@@ -554,51 +566,134 @@ export default function AboutSection() {
             style={{ transformOrigin: '52% 0%' }}
             className="relative w-full will-change-transform"
           >
-            {/* Crisp Metallic Steel Hoist Cables Seated Directly Into Pulley Sheaves */}
+            {/* Mobile Compact Hoist Cables Running Behind Plane to Hero Card */}
             <svg
               aria-hidden="true"
-              viewBox="0 -150 986 330"
-              className="pointer-events-none absolute inset-x-0 top-[-21.398%] z-0 h-auto w-full"
+              viewBox="0 -490 986 670"
+              className="pointer-events-none absolute inset-x-0 top-[-69.90%] z-0 h-auto w-full md:hidden"
+              fill="none"
+            >
+              <defs>
+                <linearGradient id="mobile-cable-shadow-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#0F172A" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#0F172A" stopOpacity="0.34" />
+                </linearGradient>
+                <linearGradient id="mobile-cable-metal-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#E2E8F0" stopOpacity="0.88" />
+                  <stop offset="65%" stopColor="#CBD5E1" stopOpacity="0.92" />
+                  <stop offset="100%" stopColor="#94A3B8" stopOpacity="0.95" />
+                </linearGradient>
+              </defs>
+
+              <g stroke="url(#mobile-cable-shadow-grad)" strokeWidth="2.1" strokeLinecap="round">
+                <line x1="364" y1="-490" x2="328" y2="171" />
+                <line x1="369" y1="-490" x2="333" y2="171" />
+                <line x1="380" y1="-490" x2="344" y2="171" />
+                <line x1="385" y1="-490" x2="349" y2="171" />
+                <line x1="607" y1="-490" x2="644" y2="168" />
+                <line x1="612" y1="-490" x2="649" y2="168" />
+                <line x1="624" y1="-490" x2="661" y2="168" />
+                <line x1="629" y1="-490" x2="666" y2="168" />
+              </g>
+
+              <g stroke="url(#mobile-cable-metal-grad)" strokeWidth="1.05" strokeLinecap="round">
+                <line x1="364" y1="-490" x2="328" y2="171" />
+                <line x1="369" y1="-490" x2="333" y2="171" />
+                <line x1="380" y1="-490" x2="344" y2="171" />
+                <line x1="385" y1="-490" x2="349" y2="171" />
+                <line x1="607" y1="-490" x2="644" y2="168" />
+                <line x1="612" y1="-490" x2="649" y2="168" />
+                <line x1="624" y1="-490" x2="661" y2="168" />
+                <line x1="629" y1="-490" x2="666" y2="168" />
+              </g>
+            </svg>
+
+            {/* Tablet Hoist Cables Anchored Cleanly Behind Hero Feature Strip */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 -220 986 400"
+              className="pointer-events-none absolute inset-x-0 top-[-31.38%] z-0 hidden h-auto w-full md:block lg:hidden"
+              fill="none"
+            >
+              <defs>
+                <linearGradient id="tablet-cable-shadow-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#0F172A" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#0F172A" stopOpacity="0.34" />
+                </linearGradient>
+                <linearGradient id="tablet-cable-metal-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#E2E8F0" stopOpacity="0.88" />
+                  <stop offset="65%" stopColor="#CBD5E1" stopOpacity="0.92" />
+                  <stop offset="100%" stopColor="#94A3B8" stopOpacity="0.95" />
+                </linearGradient>
+              </defs>
+
+              <g stroke="url(#tablet-cable-shadow-grad)" strokeWidth="2.1" strokeLinecap="round">
+                <line x1="349" y1="-220" x2="328" y2="171" />
+                <line x1="354" y1="-220" x2="333" y2="171" />
+                <line x1="365" y1="-220" x2="344" y2="171" />
+                <line x1="370" y1="-220" x2="349" y2="171" />
+                <line x1="623" y1="-220" x2="644" y2="168" />
+                <line x1="628" y1="-220" x2="649" y2="168" />
+                <line x1="640" y1="-220" x2="661" y2="168" />
+                <line x1="645" y1="-220" x2="666" y2="168" />
+              </g>
+
+              <g stroke="url(#tablet-cable-metal-grad)" strokeWidth="1.05" strokeLinecap="round">
+                <line x1="349" y1="-220" x2="328" y2="171" />
+                <line x1="354" y1="-220" x2="333" y2="171" />
+                <line x1="365" y1="-220" x2="344" y2="171" />
+                <line x1="370" y1="-220" x2="349" y2="171" />
+                <line x1="623" y1="-220" x2="644" y2="168" />
+                <line x1="628" y1="-220" x2="649" y2="168" />
+                <line x1="640" y1="-220" x2="661" y2="168" />
+                <line x1="645" y1="-220" x2="666" y2="168" />
+              </g>
+            </svg>
+
+            {/* Desktop Crisp Metallic Steel Hoist Cables Running Behind Plane Into Pulley Sheaves */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 -450 986 630"
+              className="pointer-events-none absolute inset-x-0 top-[-64.19%] z-0 hidden h-auto w-full lg:block"
               fill="none"
             >
               <defs>
                 <linearGradient id="cable-shadow-grad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#0F172A" stopOpacity="0" />
-                  <stop offset="24%" stopColor="#0F172A" stopOpacity="0" />
-                  <stop offset="46%" stopColor="#0F172A" stopOpacity="0.28" />
-                  <stop offset="100%" stopColor="#0F172A" stopOpacity="0.34" />
+                  <stop offset="0%" stopColor="#0F172A" stopOpacity="0.16" />
+                  <stop offset="28%" stopColor="#0F172A" stopOpacity="0.26" />
+                  <stop offset="60%" stopColor="#0F172A" stopOpacity="0.32" />
+                  <stop offset="100%" stopColor="#0F172A" stopOpacity="0.36" />
                 </linearGradient>
                 <linearGradient id="cable-metal-grad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#F8FAFC" stopOpacity="0" />
-                  <stop offset="24%" stopColor="#E2E8F0" stopOpacity="0" />
-                  <stop offset="46%" stopColor="#E2E8F0" stopOpacity="0.88" />
-                  <stop offset="78%" stopColor="#CBD5E1" stopOpacity="0.92" />
+                  <stop offset="0%" stopColor="#F8FAFC" stopOpacity="0.48" />
+                  <stop offset="28%" stopColor="#E2E8F0" stopOpacity="0.8" />
+                  <stop offset="60%" stopColor="#CBD5E1" stopOpacity="0.92" />
                   <stop offset="100%" stopColor="#94A3B8" stopOpacity="0.95" />
                 </linearGradient>
               </defs>
 
               {/* Subtle Steel Depth Edge */}
               <g stroke="url(#cable-shadow-grad)" strokeWidth="2.1" strokeLinecap="round">
-                <line x1="347" y1="-150" x2="328" y2="171" />
-                <line x1="352" y1="-150" x2="333" y2="171" />
-                <line x1="363" y1="-150" x2="344" y2="171" />
-                <line x1="368" y1="-150" x2="349" y2="171" />
-                <line x1="621" y1="-150" x2="644" y2="168" />
-                <line x1="626" y1="-150" x2="649" y2="168" />
-                <line x1="638" y1="-150" x2="661" y2="168" />
-                <line x1="643" y1="-150" x2="666" y2="168" />
+                <line x1="358" y1="-450" x2="328" y2="171" />
+                <line x1="363" y1="-450" x2="333" y2="171" />
+                <line x1="374" y1="-450" x2="344" y2="171" />
+                <line x1="379" y1="-450" x2="349" y2="171" />
+                <line x1="611" y1="-450" x2="644" y2="168" />
+                <line x1="616" y1="-450" x2="649" y2="168" />
+                <line x1="628" y1="-450" x2="661" y2="168" />
+                <line x1="633" y1="-450" x2="666" y2="168" />
               </g>
 
               {/* Gleaming Braided Steel Core */}
               <g stroke="url(#cable-metal-grad)" strokeWidth="1.05" strokeLinecap="round">
-                <line x1="347" y1="-150" x2="328" y2="171" />
-                <line x1="352" y1="-150" x2="333" y2="171" />
-                <line x1="363" y1="-150" x2="344" y2="171" />
-                <line x1="368" y1="-150" x2="349" y2="171" />
-                <line x1="621" y1="-150" x2="644" y2="168" />
-                <line x1="626" y1="-150" x2="649" y2="168" />
-                <line x1="638" y1="-150" x2="661" y2="168" />
-                <line x1="643" y1="-150" x2="666" y2="168" />
+                <line x1="358" y1="-450" x2="328" y2="171" />
+                <line x1="363" y1="-450" x2="333" y2="171" />
+                <line x1="374" y1="-450" x2="344" y2="171" />
+                <line x1="379" y1="-450" x2="349" y2="171" />
+                <line x1="611" y1="-450" x2="644" y2="168" />
+                <line x1="616" y1="-450" x2="649" y2="168" />
+                <line x1="628" y1="-450" x2="661" y2="168" />
+                <line x1="633" y1="-450" x2="666" y2="168" />
               </g>
             </svg>
 
@@ -628,20 +723,8 @@ export default function AboutSection() {
         </div>
       </div>
 
-      {/* Air Freight Cargo Plane: Layered Cleanly Below Containers & Above Social Strip */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none relative z-[15] -mt-14 ml-auto mr-3 w-[84%] max-w-[430px] lg:absolute lg:inset-auto lg:bottom-[16%] lg:right-[1.5%] lg:m-0 lg:w-[54%] lg:max-w-[790px] xl:bottom-[16.8%] xl:right-[2%] xl:w-[55%] xl:max-w-[810px]"
-      >
-        <img
-          src="/images/about-plane.png"
-          alt=""
-          className="about-plane-reveal h-auto w-full select-none object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.34)]"
-        />
-      </div>
-
       {/* Main Content Container (Pointer-Events-None So Right Containers Receive Hover) */}
-      <div className="pointer-events-none relative z-20 mx-auto flex w-full max-w-[92rem] flex-1 flex-col justify-between px-6 pb-20 pt-4 sm:px-10 sm:pb-20 sm:pt-6 lg:px-14 lg:pb-5 lg:pl-[4rem] lg:pt-16 xl:pl-[4.75rem] xl:pt-20">
+      <div className="pointer-events-none relative z-30 mx-auto flex w-full max-w-[92rem] flex-1 flex-col justify-between px-4 pb-10 pt-4 sm:px-6 sm:pb-12 sm:pt-6 lg:z-20 lg:px-8 lg:pb-5 lg:pt-16 xl:pl-[4.75rem] xl:pr-14 xl:pt-20">
         {/* Constrained Left Copy Column Clear of Containers & White Stripes */}
         <div className="pointer-events-auto my-auto w-full max-w-[500px] py-2 lg:my-auto lg:w-[37%] lg:max-w-[26.5rem] lg:py-2 xl:w-[36%] xl:max-w-[28rem]">
           {/* About US Heading with Dot and White Rule */}
@@ -705,14 +788,14 @@ export default function AboutSection() {
         <div className="about-social-reveal pointer-events-auto mb-1 mt-4 flex justify-center sm:mb-2 lg:mb-1.5 lg:ml-auto lg:mt-1 lg:w-auto lg:justify-end lg:pr-16 xl:mb-2 xl:pr-20">
           <div
             aria-label="Connect with Setuvane International LLP on social media"
-            className="inline-flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-2.5 rounded-[16px] bg-[#ECC246]/95 px-4 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.18)] backdrop-blur-[2px] sm:flex-nowrap sm:gap-0 sm:divide-x sm:divide-[#946E15]/55 sm:px-3.5 sm:py-3 lg:rounded-[18px] lg:px-4 lg:py-3.5"
+            className="inline-flex w-fit max-w-full flex-nowrap items-center justify-center divide-x divide-[#946E15]/55 rounded-[16px] bg-[#ECC246]/95 px-2.5 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.18)] backdrop-blur-[2px] sm:px-3.5 sm:py-3 lg:rounded-[18px] lg:px-4 lg:py-3.5"
           >
             {SOCIAL_ITEMS.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
                 aria-label={item.name}
-                className="inline-flex shrink-0 items-center justify-center px-3 py-[2px] transition-transform duration-150 hover:scale-105 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] sm:px-4 lg:px-[18px] xl:px-[22px]"
+                className="inline-flex min-h-[36px] shrink-0 items-center justify-center px-3.5 py-1 transition-transform duration-150 hover:scale-105 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] md:min-h-0 md:px-4 md:py-[2px] lg:px-[18px] xl:px-[22px]"
               >
                 <span className="about-social-item inline-flex items-center">
                   {item.render()}

@@ -520,7 +520,7 @@ export default function MaritimePreloader({ onComplete, forcePlay = false }) {
           <h1
             className="brand-reveal font-display font-bold uppercase leading-[0.86] tracking-[0.04em] text-[#0F172A] opacity-0"
             style={{
-              fontSize: 'clamp(4.25rem, 2.8rem + 6vw, 7.75rem)',
+              fontSize: 'clamp(3.35rem, 2.15rem + 5.8vw, 7.75rem)',
               textShadow: '8px 8px 14px rgba(0, 0, 0, 0.45)',
             }}
           >
@@ -529,7 +529,7 @@ export default function MaritimePreloader({ onComplete, forcePlay = false }) {
           <p
             className="brand-reveal mt-1.5 font-display font-bold uppercase leading-[0.92] tracking-[0.08em] text-[#1E3A5F] opacity-0"
             style={{
-              fontSize: 'clamp(1.75rem, 1.15rem + 2.5vw, 3.25rem)',
+              fontSize: 'clamp(1.45rem, 1rem + 2.4vw, 3.25rem)',
             }}
           >
             INTERNATIONAL LLP
@@ -789,7 +789,7 @@ export default function MaritimePreloader({ onComplete, forcePlay = false }) {
       <button
         type="button"
         onClick={handleSkip}
-        className="fixed bottom-6 right-6 z-[60] inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.18em] shadow-[0_6px_20px_rgba(8,46,73,0.32)] transition-all duration-200 hover:border-white/50 hover:bg-[#0B192C]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082E49]"
+        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))] right-[max(1.25rem,env(safe-area-inset-right,0px))] z-[60] inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.18em] shadow-[0_6px_20px_rgba(8,46,73,0.32)] transition-all duration-200 hover:border-white/50 hover:bg-[#0B192C]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082E49]"
         style={{
           border: '1px solid rgba(255, 255, 255, 0.28)',
           background: 'rgba(11, 25, 44, 0.78)',

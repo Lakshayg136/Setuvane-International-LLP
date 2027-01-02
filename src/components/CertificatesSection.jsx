@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CustomEase } from 'gsap/CustomEase';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger, CustomEase);
 
@@ -87,7 +87,7 @@ function CertificateLogoCard({ logo, hidden = false }) {
   );
 }
 
-export default function CertificatesSection() {
+export default function CertificatesSection({ onRequestQuote }) {
   const [activeDot, setActiveDot] = useState(0);
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
@@ -131,9 +131,9 @@ export default function CertificatesSection() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionEl,
-          start: 'top 76%',
-          end: 'bottom 20%',
-          toggleActions: 'restart reverse restart reverse',
+          start: 'top 90%',
+          end: 'bottom 10%',
+          toggleActions: 'play none none none',
         },
       });
 
@@ -346,7 +346,7 @@ export default function CertificatesSection() {
       id="certificates"
       ref={sectionRef}
       aria-labelledby="certificates-heading"
-      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#DCE8F6] text-[#111827]"
+      className="relative flex w-full flex-col justify-start overflow-hidden bg-[#DCE8F6] text-[#111827] lg:min-h-[100svh] lg:justify-center"
     >
       {/* Faded Aerial Container Ship Background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -435,7 +435,7 @@ export default function CertificatesSection() {
       </div>
 
       {/* Main Content Stage */}
-      <div className="relative z-10 flex w-full flex-col justify-center pb-6 pt-[104px] lg:pb-4 lg:pt-[120px]">
+      <div className="relative z-10 flex w-full flex-col justify-center pb-14 pt-12 sm:pb-16 sm:pt-14 lg:pb-6 lg:pt-[120px]">
         {/* Full-Left-Bleed Royal Cobalt Slanted Banner + Slanted White Accent Bar */}
         <div className="relative w-full">
           <div aria-hidden="true" className="cert-banner-sweep pointer-events-none absolute inset-0">
@@ -450,14 +450,14 @@ export default function CertificatesSection() {
           </div>
           <div
             aria-hidden="true"
-            className="cert-banner-stripe pointer-events-none absolute inset-y-0 left-0 hidden w-[84%] sm:block lg:w-[68%] xl:w-[64.5%]"
+            className="cert-banner-stripe pointer-events-none absolute inset-y-0 left-0 w-[94%] sm:w-[84%] lg:w-[68%] xl:w-[64.5%]"
             style={{
               background: '#FFFFFF',
               clipPath: 'polygon(86.5% 0, 97.5% 0, 89% 100%, 78% 100%)',
             }}
           />
 
-          <div className="relative mx-auto w-full max-w-[92rem] px-6 py-4 sm:px-10 sm:py-5 lg:px-14 lg:py-[1.15rem] lg:pr-[360px] xl:pr-[415px]">
+          <div className="relative mx-auto w-full max-w-[92rem] px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-[1.15rem] lg:pr-[340px] xl:px-14 xl:pr-[415px]">
             <h2
               id="certificates-heading"
               className="font-sans font-extrabold leading-[1.03] tracking-[-0.025em] text-white"
@@ -508,13 +508,13 @@ export default function CertificatesSection() {
         </div>
 
         {/* Circular Arrow Buttons + Dot Indicator Track */}
-        <div className="mx-auto w-full max-w-[92rem] px-6 sm:px-10 lg:px-14 lg:pr-[330px] xl:pr-[380px]">
-          <div className="cert-card-reveal cert-reveal mt-3 flex items-center justify-center gap-3.5 sm:gap-4">
+        <div className="mx-auto w-full max-w-[92rem] px-4 sm:px-6 lg:px-8 lg:pr-[310px] xl:px-14 xl:pr-[380px]">
+          <div className="cert-card-reveal cert-reveal mt-4 flex items-center justify-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => stepCarousel(-1)}
               aria-label="Previous certification logo"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#041348]/40 bg-transparent text-[#041348]/75 transition-all duration-150 hover:border-[#041348] hover:bg-[#041348]/5 hover:text-[#041348] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#041348]"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#041348]/40 bg-transparent text-[#041348]/75 transition-all duration-150 hover:border-[#041348] hover:bg-[#041348]/5 hover:text-[#041348] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#041348] lg:h-9 lg:w-9"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
             </button>
@@ -522,7 +522,7 @@ export default function CertificatesSection() {
             <div
               role="tablist"
               aria-label="Select certification position"
-              className="flex items-center gap-1.5"
+              className="flex flex-wrap items-center justify-center gap-1.5"
             >
               {CERTIFICATE_LOGOS.map((logo, idx) => {
                 const isActive = idx === activeDot;
@@ -547,7 +547,7 @@ export default function CertificatesSection() {
               type="button"
               onClick={() => stepCarousel(1)}
               aria-label="Next certification logo"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#041348] bg-transparent text-[#041348] transition-all duration-150 hover:bg-[#041348] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#041348]"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#041348] bg-transparent text-[#041348] transition-all duration-150 hover:bg-[#041348] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#041348] lg:h-9 lg:w-9"
             >
               <ArrowRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
             </button>
@@ -565,22 +565,17 @@ export default function CertificatesSection() {
             </p>
           </div>
 
-          {/* Mobile / Tablet Compact Dual Hexagon Preview (< 1024px) */}
-          <div className="mt-8 grid grid-cols-2 gap-3 lg:hidden">
-            <div className="overflow-hidden rounded-2xl border-[4px] border-[#041348] bg-[#041348] shadow-md">
-              <img
-                src="/images/cert-hex-inspectors.jpg"
-                alt="Export quality inspectors verifying container shipment"
-                className="aspect-[4/3] h-full w-full object-cover"
-              />
-            </div>
-            <div className="overflow-hidden rounded-2xl border-[4px] border-[#041348] bg-[#041348] shadow-md">
-              <img
-                src="/images/cert-hex-warehouse.jpg"
-                alt="Automated export warehouse operations"
-                className="aspect-[4/3] h-full w-full object-cover"
-              />
-            </div>
+          <div className="cert-card-reveal cert-reveal mt-5 lg:mt-6">
+            <button
+              type="button"
+              onClick={() =>
+                onRequestQuote?.('Compliance & Export Documentation Inquiry')
+              }
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#991B2B] px-7 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.09em] text-white shadow-md transition-all duration-150 hover:scale-[1.02] hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B2B] focus-visible:ring-offset-2 sm:text-[0.8125rem]"
+            >
+              <span>Enquire Now</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>

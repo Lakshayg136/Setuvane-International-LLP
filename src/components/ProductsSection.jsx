@@ -353,7 +353,7 @@ export default function ProductsSection({ requestedProduct, onRequestQuote }) {
         onKeyDown={handleStageKeyDown}
         aria-roledescription="Product showcase carousel"
         aria-label="Featured Indian export products"
-        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0D131D] text-white outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60"
+        className="relative flex w-full flex-col justify-start overflow-hidden bg-[#0D131D] text-white outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60 lg:min-h-[100svh] lg:justify-between"
       >
         {/* Crossfading Per-Product Studio Radial Backdrops (Compositor Opacity Only) */}
         {PRODUCTS_DATA.map((prod, idx) => (
@@ -380,13 +380,13 @@ export default function ProductsSection({ requestedProduct, onRequestQuote }) {
         {/* Stage Content Wrapper */}
         <div
           ref={stageInnerRef}
-          className="relative z-10 mx-auto flex w-full max-w-[92rem] flex-1 flex-col justify-between px-6 pb-6 pt-20 sm:px-10 sm:pt-24 lg:px-[4rem] lg:pb-7 xl:px-[4.75rem] xl:pb-8 xl:pt-24"
+          className="relative z-10 mx-auto flex w-full max-w-[92rem] flex-1 flex-col justify-start gap-6 px-4 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-10 lg:justify-between lg:gap-0 lg:px-8 lg:pb-7 lg:pt-24 xl:px-[4.75rem] xl:pb-8"
         >
           {/* Left Highlights | Center Product Cutout | Right Bold Product Name */}
-          <div className="my-auto grid flex-1 grid-cols-1 items-center justify-items-center gap-5 py-4 md:h-[310px] md:flex-none md:grid-cols-[1fr_auto_1fr] md:gap-6 lg:h-[345px] lg:gap-8 xl:h-[385px] xl:gap-10">
+          <div className="grid grid-cols-1 items-center justify-items-center gap-4 py-2 md:grid-cols-2 md:gap-x-8 md:gap-y-6 lg:my-auto lg:h-[345px] lg:flex-none lg:grid-cols-[1fr_auto_1fr] lg:gap-8 lg:py-4 xl:h-[385px] xl:gap-10">
             <ul
               aria-label={`${activeProduct.name} key highlights`}
-              className="products-enter-highlights stage-highlights-block order-3 justify-self-center space-y-2.5 md:order-1 md:justify-self-center md:space-y-3 md:px-3 lg:pl-4"
+              className="products-enter-highlights stage-highlights-block order-3 hidden justify-self-center space-y-2.5 md:order-2 md:block md:justify-self-end lg:order-1 lg:justify-self-center lg:space-y-3 lg:px-3 lg:pl-4"
             >
               {activeProduct.highlights.map((spec) => (
                 <li
@@ -406,8 +406,8 @@ export default function ProductsSection({ requestedProduct, onRequestQuote }) {
               ))}
             </ul>
 
-            <div className="products-enter-hero order-1 flex items-center justify-center md:order-2">
-              <div className="stage-hero-visual pointer-events-none relative flex h-[215px] w-[260px] items-center justify-center sm:h-[250px] sm:w-[300px] lg:h-[305px] lg:w-[340px] xl:h-[350px] xl:w-[380px]">
+            <div className="products-enter-hero order-1 flex items-center justify-center md:col-span-2 lg:col-span-1 lg:order-2">
+              <div className="stage-hero-visual pointer-events-none relative flex h-[200px] w-[240px] items-center justify-center sm:h-[245px] sm:w-[290px] lg:h-[305px] lg:w-[340px] xl:h-[350px] xl:w-[380px]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-6 rounded-full opacity-80 blur-2xl"
@@ -425,15 +425,15 @@ export default function ProductsSection({ requestedProduct, onRequestQuote }) {
               </div>
             </div>
 
-            <div className="products-enter-title order-2 flex w-full justify-center md:order-3 md:justify-center md:px-3">
+            <div className="products-enter-title order-2 flex w-full justify-center md:order-3 md:justify-start lg:justify-center lg:px-3">
               <h2
                 id="products-stage-heading"
                 className="stage-backdrop-word pointer-events-none select-none whitespace-pre-line text-center font-display uppercase leading-[0.88] tracking-[0.04em] text-white/95 md:text-left"
                 style={{
                   fontSize:
                     activeProduct.id === 'produce'
-                      ? 'clamp(2.8rem, 4.9vw, 5.5rem)'
-                      : 'clamp(3.8rem, 7.1vw, 8rem)',
+                      ? 'clamp(2.5rem, 1.8rem + 3vw, 5.5rem)'
+                      : 'clamp(3.3rem, 2.2rem + 4.4vw, 8rem)',
                   textShadow: '0 24px 60px rgba(0, 0, 0, 0.25)',
                 }}
               >
@@ -445,9 +445,9 @@ export default function ProductsSection({ requestedProduct, onRequestQuote }) {
           {/* Bottom Split: Left Export Details & CTA | Right Product Switcher */}
           <div className="flex flex-col justify-between gap-6 lg:min-h-[12.25rem] lg:flex-row lg:items-end lg:gap-8 xl:min-h-[13rem]">
             {/* Left Copy Block */}
-            <div className="products-enter-copy stage-copy-block w-full max-w-[30rem]">
+            <div className="products-enter-copy stage-copy-block mx-auto flex w-full max-w-[30rem] flex-col items-center text-center lg:mx-0 lg:items-start lg:text-left">
               <p
-                className="truncate font-sans text-[0.75rem] font-medium uppercase tracking-[0.16em] opacity-90"
+                className="font-sans text-[0.75rem] font-medium uppercase tracking-[0.16em] opacity-90 lg:truncate"
                 style={{ color: activeProduct.accentHex }}
               >
                 {activeProduct.category} &bull; {activeProduct.headlineTag}
@@ -463,7 +463,7 @@ export default function ProductsSection({ requestedProduct, onRequestQuote }) {
                   onClick={() =>
                     onRequestQuote?.(`Export Inquiry — ${activeProduct.name}`)
                   }
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#991B2B] px-7 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-white shadow-lg transition-all duration-150 hover:scale-[1.03] hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 sm:text-[0.8125rem]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#991B2B] px-7 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-white shadow-lg transition-all duration-150 hover:scale-[1.03] hover:bg-[#7D1522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 sm:text-[0.8125rem]"
                 >
                   <span>Request Quote</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -472,7 +472,7 @@ export default function ProductsSection({ requestedProduct, onRequestQuote }) {
             </div>
 
             {/* Right Product Counter + Navigation + Numbered Tile Strip */}
-            <div className="flex w-full shrink-0 flex-col items-start gap-3.5 lg:w-auto lg:mr-8 xl:mr-12">
+            <div className="flex w-full shrink-0 flex-col items-center gap-3.5 lg:mr-8 lg:w-auto lg:items-start xl:mr-12">
               {/* Row 1: Counter [01 / 06] + Subtle Circular Arrows */}
               <div className="products-enter-controls flex items-center gap-4">
                 <div className="flex items-baseline font-sans leading-none tabular-nums">
@@ -489,7 +489,7 @@ export default function ProductsSection({ requestedProduct, onRequestQuote }) {
                     type="button"
                     onClick={() => selectProduct(prevIndex)}
                     aria-label={`Previous product (${PRODUCTS_DATA[prevIndex].name})`}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/5 text-white/90 backdrop-blur-sm transition-all duration-150 hover:border-white/60 hover:bg-white hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/5 text-white/90 backdrop-blur-sm transition-all duration-150 hover:border-white/60 hover:bg-white hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                   </button>
@@ -498,7 +498,7 @@ export default function ProductsSection({ requestedProduct, onRequestQuote }) {
                     type="button"
                     onClick={() => selectProduct(nextIndex)}
                     aria-label={`Next product (${PRODUCTS_DATA[nextIndex].name})`}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/5 text-white/90 backdrop-blur-sm transition-all duration-150 hover:border-white/60 hover:bg-white hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/5 text-white/90 backdrop-blur-sm transition-all duration-150 hover:border-white/60 hover:bg-white hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     <ArrowRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                   </button>
@@ -521,7 +521,7 @@ export default function ProductsSection({ requestedProduct, onRequestQuote }) {
                       type="button"
                       aria-selected={isActive}
                       onClick={() => selectProduct(idx)}
-                      className="products-enter-thumb group flex flex-col items-start text-left focus-visible:outline-none"
+                      className="products-enter-thumb group flex flex-col items-center text-center focus-visible:outline-none lg:items-start lg:text-left"
                     >
                       <span
                         className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[12px] p-1.5 transition-all duration-200 sm:h-[64px] sm:w-[64px] xl:h-[70px] xl:w-[70px] ${

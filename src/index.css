@@ -10,6 +10,8 @@
 @layer base {
   html {
     font-size: 16px;
+    scroll-padding-top: 0;
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   }
 
   @media (min-width: 1024px) {
@@ -33,6 +35,8 @@
   html,
   body {
     overflow-x: hidden;
+    overflow-x: clip;
+    overflow-wrap: break-word;
     background-color: var(--sky-top);
     color: var(--ink-primary);
     font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
@@ -88,9 +92,27 @@ dialog::backdrop {
   }
 }
 
-.contact-requirements-dialog :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+.contact-requirements-dialog :is(input, select, textarea).user-invalid-fallback {
   border-color: #ef4444;
   background-color: #fef2f2;
+}
+
+.hero-display-title {
+  font-size: clamp(4.65rem, 2.75rem + 7.2vw, 8.75rem);
+}
+
+.hero-display-sub {
+  font-size: clamp(2.2rem, 1.25rem + 3.4vw, 4.25rem);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-display-title {
+    font-size: 8.25rem;
+  }
+
+  .hero-display-sub {
+    font-size: 3.75rem;
+  }
 }
 
 .no-scrollbar {

@@ -109,9 +109,9 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionEl,
-          start: 'top 76%',
-          end: 'bottom 15%',
-          toggleActions: 'restart reverse restart reverse',
+          start: 'top 90%',
+          end: 'bottom 10%',
+          toggleActions: 'play none none none',
         },
       });
 
@@ -217,7 +217,7 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
   }, []);
 
   return (
-    <div ref={sectionRef} className="relative w-full overflow-hidden">
+    <div ref={sectionRef} className="relative w-full overflow-x-clip">
       {/* Main Leadership Stage: Split Royal Blue & Ice-White Canvas with S-Curve Wave */}
       <section
         id="leadership"
@@ -259,10 +259,10 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
           </svg>
         </div>
 
-        {/* Mobile / Tablet Compact Royal Blue Top Bar & Bottom Wave (< 1024px) */}
+        {/* Tablet Seamless Top Transition from Services & Mobile/Tablet Bottom Wave (< 1024px) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[#0B57D0] lg:hidden"
+          className="pointer-events-none absolute inset-x-0 top-0 hidden h-16 bg-gradient-to-b from-white via-[#F7FAFE]/90 to-transparent md:block lg:hidden"
         />
         <div
           aria-hidden="true"
@@ -273,15 +273,15 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
         />
 
         {/* Centered 2-Column Stage Container */}
-        <div className="relative z-20 mx-auto w-full max-w-[92rem] px-6 pb-16 pt-36 sm:px-10 sm:pt-40 lg:px-10 lg:pb-12 lg:pt-[132px] xl:px-12 xl:pb-14 xl:pt-[138px]">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[515px_1fr] lg:gap-8 xl:grid-cols-[575px_1fr] xl:gap-10">
+        <div className="relative z-20 mx-auto w-full max-w-[92rem] px-4 pb-16 pt-16 sm:px-6 sm:pt-20 md:pt-28 lg:px-8 lg:pb-12 lg:pt-[132px] xl:px-12 xl:pb-14 xl:pt-[138px]">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[425px_1fr] lg:gap-7 xl:grid-cols-[575px_1fr] xl:gap-10">
             {/* Left Side: Asymmetric Founders Portrait Frame + Bold Coral Origami Accents */}
-            <div className="relative z-10 mx-auto w-full max-w-[420px] lg:mx-0 lg:ml-3 lg:max-w-[500px] xl:ml-5 xl:max-w-[565px]">
+            <div className="relative z-10 mx-auto w-full max-w-[380px] sm:max-w-[430px] lg:mx-0 lg:ml-2 lg:max-w-[415px] xl:ml-5 xl:max-w-[565px]">
               {/* Mid-Left 3D Faceted Low-Poly Terracotta-Copper Origami Ribbon */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 180 175"
-                className="lead-ribbon-reveal pointer-events-none absolute -left-9 top-[30%] z-20 h-auto w-[104px] drop-shadow-[0_12px_20px_rgba(11,31,58,0.22)] sm:-left-10 sm:w-[116px] lg:-left-11 lg:w-[128px] xl:-left-[52px] xl:w-[144px]"
+                className="lead-ribbon-reveal pointer-events-none absolute -left-3 top-[28%] z-20 h-auto w-[78px] drop-shadow-[0_12px_20px_rgba(11,31,58,0.22)] sm:-left-6 sm:w-[104px] lg:-left-11 lg:top-[30%] lg:w-[128px] xl:-left-[52px] xl:w-[144px]"
               >
                 <defs>
                   <linearGradient id={`${uid}-origami-top`} x1="0%" y1="0%" x2="100%" y2="40%">
@@ -475,26 +475,26 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
 
             {/* Right Side: Editorial Typography Hierarchy + Overlapping Translucent Gold Founders Card */}
             <div className="relative z-20 lg:mt-0 lg:pl-1 lg:pr-6 xl:-mt-1 xl:pl-2 xl:pr-10">
-              {/* Editorial Text Block: Single Shared Left Alignment Axis, Only Opening Quote Hanging Left */}
-              <div className="lg:pl-8 xl:pl-10">
-                {/* 1. Two-Line Airy Intro Eyebrow + Crisp Crimson Underline beneath "by" */}
+              {/* Editorial Text Block: Centered on Mobile/Tablet, Left Alignment Axis on Desktop */}
+              <div className="flex flex-col items-center text-center lg:block lg:pl-8 lg:text-left xl:pl-10">
+                {/* 1. Two-Line Airy Intro Eyebrow + Crisp Crimson Underline */}
                 <div className="lead-mask-reveal">
-                  <p className="font-sans text-[27px] font-light leading-[1.2] tracking-[0.095em] text-[#1E3A5F] sm:text-[31px] xl:text-[34px]">
+                  <p className="font-sans text-[19px] font-light leading-[1.24] tracking-[0.065em] text-[#1E3A5F] sm:text-[26px] sm:tracking-[0.095em] lg:text-[31px] xl:text-[34px]">
                     <span className="block">Words of Wisdom</span>
                     <span className="block">by our leadership partners</span>
                   </p>
                   <span
                     aria-hidden="true"
-                    className="lead-bar-draw mt-2 block h-[2.5px] w-[28px] bg-[#A61C28]"
+                    className="lead-bar-draw mx-auto mt-2 block h-[2.5px] w-[28px] bg-[#A61C28] lg:mx-0"
                   />
                 </div>
 
-                {/* 2. Two-Tone Quote Headline with Single Hanging Opening Quote */}
+                {/* 2. Two-Tone Quote Headline with Single Hanging Opening Quote on Desktop */}
                 <h2
                   id="leadership-heading"
-                  className="lead-quote-reveal relative mt-6 font-sans font-extrabold leading-[1.06]"
+                  className="lead-quote-reveal relative mt-4 font-sans font-extrabold leading-[1.06] sm:mt-6"
                   style={{
-                    fontSize: 'clamp(2.55rem, 2.05rem + 1.85vw, 3.85rem)',
+                    fontSize: 'clamp(1.85rem, 1.35rem + 2.4vw, 3.85rem)',
                   }}
                 >
                   <span className="relative block uppercase tracking-[0.015em] text-[#0B1F3A]">
@@ -509,8 +509,8 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
                   </span>
                 </h2>
 
-                {/* 3. Larger, Wider 4-Line Editorial Body Paragraph Flush on Same Left Edge */}
-                <p className="lead-mask-reveal mt-5 max-w-[445px] font-sans text-[18px] font-normal leading-[1.42] tracking-[-0.005em] text-[#334155] sm:text-[19px] xl:text-[20px]">
+                {/* 3. Larger, Wider 4-Line Editorial Body Paragraph */}
+                <p className="lead-mask-reveal mx-auto mt-4 max-w-[360px] font-sans text-[15.5px] font-normal leading-[1.48] tracking-[-0.005em] text-[#334155] sm:mt-5 sm:max-w-[445px] sm:text-[18px] xl:text-[20px] lg:mx-0">
                   At Setuvane International LLP, we stand personally behind every
                   consignment, delivering clarity, compliance, and reliability from
                   origin to port.
@@ -518,14 +518,14 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
               </div>
 
               {/* 4. Larger, Taller Translucent Mustard-Gold Founders Card Overlapping Portrait + Royal Blue Leaf */}
-              <div className="relative z-30 mt-5 max-w-[775px] sm:mt-6 lg:-ml-[135px] xl:-ml-[150px]">
+              <div className="relative z-30 mt-5 max-w-[775px] sm:mt-6 lg:-ml-[110px] xl:-ml-[150px]">
                 {/* Royal Blue Leaf Accent Peeking Behind Top-Right Corner of Gold Card */}
                 <div
                   aria-hidden="true"
-                  className="lead-ribbon-reveal pointer-events-none absolute -top-9 -right-6 z-20 h-[74px] w-[72px] rounded-tr-[36px] rounded-bl-[36px] bg-[#0057EB]"
+                  className="lead-ribbon-reveal pointer-events-none absolute -top-6 right-2 z-20 h-[56px] w-[54px] rounded-tr-[28px] rounded-bl-[28px] bg-[#0057EB] sm:-right-4 sm:-top-7 sm:h-[66px] sm:w-[64px] sm:rounded-tr-[32px] sm:rounded-bl-[32px] md:hidden lg:block lg:-right-6 lg:-top-9 lg:h-[74px] lg:w-[72px] lg:rounded-tr-[36px] lg:rounded-bl-[36px]"
                 />
 
-                <div className="lead-mask-reveal relative z-30 rounded-[28px] bg-[#F4C653]/[0.86] px-8 py-5 shadow-[0_16px_38px_rgba(11,31,58,0.13)] sm:px-10 sm:py-6">
+                <div className="lead-mask-reveal relative z-30 rounded-[24px] bg-[#F4C653]/[0.86] px-5 py-4 shadow-[0_16px_38px_rgba(11,31,58,0.13)] sm:rounded-[28px] sm:px-8 sm:py-5 lg:px-10 lg:py-6">
                   <div className="grid grid-cols-1 divide-y divide-[#946E15]/30 lg:grid-cols-2 lg:divide-x lg:divide-y-0 lg:divide-[#946E15]/35">
                     {FOUNDERS.map((founder, idx) => {
                       const isRevealed = activeFounder === founder.name;
@@ -588,7 +588,7 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
                               <a
                                 href={`mailto:${founder.email}`}
                                 aria-label={`Email ${founder.name} at ${founder.email}`}
-                                className="inline-flex h-[25px] w-[25px] shrink-0 translate-x-[2px] items-center justify-center rounded-full border border-[#0B1F3A] bg-[#0B1F3A] text-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-1"
+                                className="inline-flex h-9 w-9 shrink-0 translate-x-[2px] items-center justify-center rounded-full border border-[#0B1F3A] bg-[#0B1F3A] text-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-1 lg:h-[25px] lg:w-[25px]"
                               >
                                 <svg
                                   viewBox="0 0 16 16"
@@ -610,7 +610,7 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
                                 onClick={() => setActiveFounder(founder.name)}
                                 aria-expanded={false}
                                 aria-label={`Reveal email for ${founder.name}`}
-                                className="inline-flex h-[25px] w-[25px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#0B1F3A]/80 text-[#0B1F3A] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-1"
+                                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#0B1F3A]/80 text-[#0B1F3A] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-1 lg:h-[25px] lg:w-[25px]"
                               >
                                 <svg
                                   viewBox="0 0 16 16"
@@ -629,7 +629,7 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
                             )}
                           </div>
 
-                          <p className="mt-1 font-sans text-[14.5px] font-medium leading-snug text-[#1E293B] lg:whitespace-nowrap xl:text-[15.5px]">
+                          <p className="mt-1 font-sans text-[14.5px] font-medium leading-snug text-[#1E293B] xl:whitespace-nowrap xl:text-[15.5px]">
                             {founder.role}
                           </p>
                           <span
@@ -643,8 +643,8 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
                   </div>
                 </div>
 
-                {/* Common Founders Email Directly Under Right End of Gold Card */}
-                <div className="lead-mask-reveal mt-3 flex justify-end pr-1">
+                {/* Common Founders Email Under Gold Card (Centered on Mobile/Tablet, Right-Aligned on Desktop) */}
+                <div className="lead-mask-reveal mt-3 flex justify-center lg:justify-end lg:pr-1">
                   <a
                     href="mailto:founders@setuvane.com"
                     className="inline-flex items-center gap-1.5 font-sans text-[13.5px] font-semibold text-[#0B1F3A] transition-colors duration-150 hover:text-[#991B2B] focus-visible:outline-none focus-visible:underline sm:text-[14px]"
@@ -668,10 +668,10 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
             'linear-gradient(180deg, #0B57D0 0%, #0E295E 32%, #07162C 100%)',
         }}
       >
-        <div className="mx-auto w-full max-w-[92rem] px-6 py-10 sm:px-10 lg:px-14 lg:py-12">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.95fr_1.15fr] lg:gap-10">
+        <div className="mx-auto w-full max-w-[92rem] px-4 pb-20 pt-8 sm:px-6 md:pb-20 md:pt-10 lg:px-8 lg:py-12 xl:px-14">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-6 md:gap-8 lg:grid-cols-[1.4fr_0.8fr_0.95fr_1.15fr] lg:gap-10">
             {/* Brand Summary + White S-Bridge Emblem */}
-            <div className="footer-col-reveal">
+            <div className="footer-col-reveal col-span-2 md:col-span-1">
               <a
                 href="#top"
                 onClick={(e) =>
@@ -694,7 +694,7 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
                 </span>
               </a>
 
-              <p className="mt-3.5 max-w-[34ch] font-sans text-[0.82rem] leading-[1.6] text-slate-300/90">
+              <p className="mt-2.5 max-w-[36ch] font-sans text-xs leading-[1.55] text-slate-300/90 md:mt-3.5 md:max-w-[34ch] md:text-[0.82rem] md:leading-[1.6]">
                 Connecting quality Indian products with global markets through
                 vetted partnerships, statutory compliance, and dependable export
                 execution.
@@ -703,13 +703,13 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
               {/* Social Media Links */}
               <div
                 aria-label="Connect with Setuvane International LLP on social media"
-                className="mt-5 flex flex-wrap items-center gap-2.5"
+                className="mt-3.5 flex flex-wrap items-center gap-2 md:mt-5 md:gap-2.5"
               >
                 <a
                   href="#contact"
                   aria-label="WhatsApp"
                   title="WhatsApp"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#07162C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#07162C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-9 sm:w-9"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
                     <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.7-.17 1.38z" />
@@ -720,7 +720,7 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
                   href="#contact"
                   aria-label="Instagram"
                   title="Instagram"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#07162C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#07162C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-9 sm:w-9"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -733,7 +733,7 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
                   href="#contact"
                   aria-label="Facebook"
                   title="Facebook"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#07162C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#07162C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-9 sm:w-9"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
                     <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.8V5c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5V11H7.2v3h2.7v8h3.6z" />
@@ -744,7 +744,7 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
                   href="#contact"
                   aria-label="LinkedIn"
                   title="LinkedIn"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#07162C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#07162C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-9 sm:w-9"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -755,7 +755,7 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
                   href="#contact"
                   aria-label="X"
                   title="X"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#07162C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#07162C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-9 sm:w-9"
                 >
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -765,11 +765,11 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
             </div>
 
             {/* Navigation Column */}
-            <nav aria-label="Footer navigation" className="footer-col-reveal">
+            <nav aria-label="Footer navigation" className="footer-col-reveal col-span-1">
               <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300/75">
                 Navigation
               </h3>
-              <ul className="mt-3 space-y-2 font-sans text-[0.82rem]">
+              <ul className="mt-2.5 space-y-2 font-sans text-xs md:mt-3 md:text-[0.82rem]">
                 {FOOTER_EXPLORE_LINKS.map((link) => (
                   <li key={link.label}>
                     <a
@@ -785,11 +785,11 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
             </nav>
 
             {/* Export Portfolio Column */}
-            <div className="footer-col-reveal">
+            <div className="footer-col-reveal col-span-1">
               <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300/75">
                 Export Portfolio
               </h3>
-              <ul className="mt-3 space-y-2 font-sans text-[0.82rem]">
+              <ul className="mt-2.5 space-y-2 font-sans text-xs md:mt-3 md:text-[0.82rem]">
                 {FOOTER_PORTFOLIO_LINKS.map((item) => (
                   <li key={item.label}>
                     <a
@@ -808,11 +808,11 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
             </div>
 
             {/* Direct Contact Column */}
-            <div className="footer-col-reveal lg:pr-20 xl:pr-24">
+            <div className="footer-col-reveal col-span-2 md:col-span-1 lg:pr-10 xl:pr-24">
               <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300/75">
                 Global Trade Desk
               </h3>
-              <ul className="mt-3 space-y-2.5 font-sans text-[0.82rem] text-slate-200/90">
+              <ul className="mt-2.5 space-y-2 font-sans text-xs text-slate-200/90 md:mt-3 md:space-y-2.5 md:text-[0.82rem]">
                 <li>
                   <a
                     href="mailto:founders@setuvane.com"
@@ -863,7 +863,7 @@ export default function LeadershipFooterSection({ onNavigate, onSelectProduct })
           </div>
 
           {/* Bottom Legal & Motto Bar */}
-          <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-4 font-sans text-[0.74rem] text-slate-300/75 sm:flex-row sm:items-center lg:pr-20 xl:pr-24">
+          <div className="mt-7 flex flex-col items-start justify-between gap-1.5 border-t border-white/10 pt-3.5 font-sans text-[0.72rem] text-slate-300/75 sm:flex-row sm:items-center md:mt-8 md:gap-2 md:pr-20 md:pt-4 md:text-[0.74rem] lg:pr-20 xl:pr-24">
             <p>
               &copy; {new Date().getFullYear()} Setuvane International LLP. All
               rights reserved.
